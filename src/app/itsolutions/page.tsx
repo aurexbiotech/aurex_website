@@ -219,7 +219,7 @@ const HeroBanner = () => {
               className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/25 backdrop-blur-md transition-all"
             >
               <PhoneCall className="w-4 h-4 text-blue-300" />
-              <span>Call Us: +91 95439 10101</span>
+              <span>Call Us: +91 8072 805 158</span>
             </a>
           </div>
         </motion.div>
@@ -507,7 +507,7 @@ export default function ITSolutionsPage() {
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm border border-white/20 transition-all"
                 >
                   <PhoneCall className="w-4 h-4 text-blue-300" />
-                  <span>Call +91 95439 10101</span>
+                  <span>Call +91 8072 805 158</span>
                 </a>
               </div>
             </div>

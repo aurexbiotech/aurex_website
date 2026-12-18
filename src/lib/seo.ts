@@ -329,7 +329,7 @@ export const fc2100FaqSchema = {
       name: 'Does AUREX Biotech provide on-site installation and support in India?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes, AUREX Biotech provides nationwide on-site installation, clinical application training, preventive maintenance, and 24/7 technical hotline support (+91 95439 10101 / sales@aurexbiotech.in).'
+        text: 'Yes, AUREX Biotech provides nationwide on-site installation, clinical application training, preventive maintenance, and 24/7 technical hotline support (+91 8072 805 158 / sales@aurexbiotech.in).'
       }
     }
   ]

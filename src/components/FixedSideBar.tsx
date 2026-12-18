@@ -94,7 +94,7 @@ const FixedSideBar: React.FC = () => {
               />
             </a>
             <div className="absolute right-full mr-3 top-1/2 -translate-y-1/2 pointer-events-none opacity-0 group-hover:opacity-100 translate-x-1 group-hover:translate-x-0 transition-all duration-200 z-50 whitespace-nowrap px-2.5 py-1 rounded-md bg-[#111827] text-white text-xs font-semibold shadow-lg">
-              24/7 Hotline: +91 95439 10101
+              24/7 Hotline: +91 8072 805 158
             </div>
           </div>
         </div>

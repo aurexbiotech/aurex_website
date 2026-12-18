@@ -58,7 +58,7 @@ const FC2100_FAQS = [
   },
   {
     question: 'Does AUREX Biotech provide on-site installation, calibration, and support in India?',
-    answer: 'Yes, AUREX Biotech provides nationwide on-site installation, clinical application training, preventive maintenance, and 24/7 technical hotline support (+91 95439 10101 / sales@aurexbiotech.in).'
+    answer: 'Yes, AUREX Biotech provides nationwide on-site installation, clinical application training, preventive maintenance, and 24/7 technical hotline support (+91 8072 805 158 / sales@aurexbiotech.in).'
   }
 ]
 

@@ -46,7 +46,7 @@ const HeroSection = () => {
           className="flex flex-col space-y-4 bg-white/90 backdrop-blur-sm rounded-full p-3 shadow-lg"
         >
           <a
-            href="https://wa.me/919543910101"
+            href="https://wa.me/918072805158"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="WhatsApp Support"
@@ -55,7 +55,7 @@ const HeroSection = () => {
             <MessageCircle className="text-white" size={20} />
           </a>
           <a
-            href="tel:+919543910101"
+            href="tel:+918072805158"
             aria-label="Call Support"
             className="w-12 h-12 bg-emerald-600 rounded-full flex items-center justify-center hover:bg-emerald-700 transition-transform hover:scale-110 cursor-pointer shadow-md"
           >

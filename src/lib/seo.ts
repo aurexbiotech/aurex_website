@@ -77,7 +77,7 @@ export const organizationSchema = {
       url: siteUrl,
       logo: `${siteUrl}/images/company-logo.png`,
       email: 'sales@aurexbiotech.in',
-      telephone: '+91 9543910101',
+      telephone: '+91 8072 805 158',
       description: 'AUREX Biotech is a premier diagnostic equipment supplier in India, providing precision laboratory analyzers, chemiluminescence immunoassay (CLIA) systems, biochemistry solutions, and healthcare IT automation.',
       address: {
         '@type': 'PostalAddress',
@@ -90,14 +90,14 @@ export const organizationSchema = {
       contactPoint: [
         {
           '@type': 'ContactPoint',
-          telephone: '+91 9543910101',
+          telephone: '+91 8072 805 158',
           contactType: 'sales',
           areaServed: 'IN',
           availableLanguage: ['en', 'ta', 'hi'],
         },
         {
           '@type': 'ContactPoint',
-          telephone: '+91 9543910101',
+          telephone: '+91 8072 805 158',
           contactType: 'customer support',
           areaServed: 'IN',
           availableLanguage: ['en', 'ta', 'hi'],
@@ -159,7 +159,7 @@ export const fc2100ProductSchema = {
     seller: {
       '@type': 'Organization',
       name: 'AUREX Biotech',
-      telephone: '+91 9543910101',
+      telephone: '+91 8072 805 158',
       email: 'sales@aurexbiotech.in'
     }
   },

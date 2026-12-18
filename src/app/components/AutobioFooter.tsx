@@ -188,7 +188,7 @@ const AutobioFooter: React.FC = () => {
               </div>
               <div className="flex items-center space-x-2">
                 <Phone className="w-4 h-4 text-blue-300 shrink-0" />
-                <span className="text-white/90">+91 9543910101</span>
+                <span className="text-white/90">+91 8072 805 158</span>
               </div>
               <div className="flex items-center space-x-2">
                 <Mail className="w-4 h-4 text-blue-300 shrink-0" />

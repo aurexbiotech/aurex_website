@@ -324,7 +324,7 @@ export async function POST(req: NextRequest) {
     // ------------------------------------------------------------------------
     let whatsappResult: ChannelResult = { success: false }
 
-    const rawRecipient = (process.env.WHATSAPP_RECIPIENT_NUMBER || '919543910101').replace(/\D/g, '')
+    const rawRecipient = (process.env.WHATSAPP_RECIPIENT_NUMBER || '918072805158').replace(/\D/g, '')
     const whatsappRecipient = rawRecipient.startsWith('91') ? rawRecipient : `91${rawRecipient}`
     const phoneId = process.env.WHATSAPP_PHONE_NUMBER_ID
     const accessToken = process.env.WHATSAPP_ACCESS_TOKEN

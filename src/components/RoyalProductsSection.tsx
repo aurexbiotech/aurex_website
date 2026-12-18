@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import DirectionalNavButtons from './DirectionalNavButtons'
+import { HEMOTX_ENABLED } from '@/lib/productAvailability'
 import { 
   Microscope, 
   Activity, 
@@ -59,6 +60,10 @@ const clinicalDiagnosticsModels = [
     link: '/products/pathology'
   }
 ]
+
+const availableClinicalDiagnosticsModels = clinicalDiagnosticsModels.filter(
+  (model) => HEMOTX_ENABLED || model.id !== 'haematology'
+)
 
 const productSlides = [
   {
@@ -143,7 +148,7 @@ const RoyalProductsSection = () => {
 
   const currentProduct = productSlides[currentSlide]
   const showSubdivisions = currentProduct.hasSubdivisions
-  const activeModelData = clinicalDiagnosticsModels.find(m => m.id === selectedModel) || clinicalDiagnosticsModels[0]
+  const activeModelData = availableClinicalDiagnosticsModels.find(m => m.id === selectedModel) || availableClinicalDiagnosticsModels[0]
 
   const handlePrevious = () => {
     setCurrentSlide((prev) => (prev - 1 + productSlides.length) % productSlides.length)
@@ -195,7 +200,7 @@ const RoyalProductsSection = () => {
                 {/* Clinical Diagnostics Subdivision Navigation */}
                 {showSubdivisions && (
                   <div className="bg-white border border-[#BFBFBF]/40 rounded-xl p-1.5 shadow-xs mb-5 inline-flex flex-wrap gap-1">
-                    {clinicalDiagnosticsModels.map((model) => (
+                    {availableClinicalDiagnosticsModels.map((model) => (
                       <button
                         key={model.id}
                         onClick={() => {

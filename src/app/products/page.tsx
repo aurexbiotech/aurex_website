@@ -6,6 +6,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
 import Footer from '@/components/Footer'
+import { HEMOTX_ENABLED } from '@/lib/productAvailability'
 import { Microscope, Settings, Cpu, Shield, Users, Award, Globe, TrendingUp, Beaker, TestTube, Activity, Zap, Droplet, Leaf, HeartPulse, BarChart3, FlaskRound } from 'lucide-react'
 
 // Type definitions
@@ -51,7 +52,7 @@ const clinicalDiagnosticsModels = [
 
   { id: 'immunoassay', name: 'Immunoassay (FC-2100)', fullName: 'Chemiluminescence Immunoassay Systems', link: '/products/fc-2100' },
   { id: 'advanced', name: 'Advanced', fullName: 'Advanced Diagnostic Solutions' }
-]
+].filter((model) => HEMOTX_ENABLED || model.id !== 'haematology')
 
 // Content data for each products section
 const productsContent = {
@@ -319,7 +320,7 @@ const HeroSwiper = memo(({ currentSlide, setCurrentSlide }: {
         { id: 'biochemistry', name: 'Biochemistry', link: '/products/biochemistry' },
         { id: 'dermatology', name: 'Dermatology', link: '/products/dermatology' },
         { id: 'pathology', name: 'Pathology', link: '/products/pathology' },
-        { id: 'haematology', name: 'Haematology', link: '/products/haematology' },
+        ...(HEMOTX_ENABLED ? [{ id: 'haematology', name: 'Haematology', link: '/products/haematology' }] : []),
         { id: 'electrolyte', name: 'Electrolyte', link: '/products/biochemistry?model=electrosis' }
       ]
     },
@@ -1041,7 +1042,7 @@ function ProductsPageContent() {
       )}
 
       {/* Haematology Special Content */}
-      {activeSection === 'clinical-diagnostics' && selectedModel === 'haematology' && (
+      {HEMOTX_ENABLED && activeSection === 'clinical-diagnostics' && selectedModel === 'haematology' && (
         <section className="py-16 bg-gradient-to-br from-gray-50 to-white relative">
           <div className="container mx-auto px-6">
             <motion.div

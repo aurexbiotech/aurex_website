@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { siteUrl } from '@/lib/seo'
+import { HEMOTX_ENABLED } from '@/lib/productAvailability'
 
 const publicRoutes = [
   '/',
@@ -13,7 +14,7 @@ const publicRoutes = [
   '/products',
   '/products/biochemistry',
   '/products/biochemistry/details',
-  '/products/haematology',
+  ...(HEMOTX_ENABLED ? ['/products/haematology'] : []),
   '/products/fc-2100',
   '/products/dermatology',
   '/products/pathology',

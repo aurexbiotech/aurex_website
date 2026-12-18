@@ -7,6 +7,7 @@ import Link from 'next/link'
 import { ArrowLeft, CheckCircle, Zap, Layers, TestTube, Droplet, FlaskRound, Thermometer, Wind, Lightbulb } from 'lucide-react'
 import { useSearchParams } from 'next/navigation'
 import Footer from '@/components/Footer'
+import { HEMOTX_ENABLED } from '@/lib/productAvailability'
 
 const HaematologyPageContent = () => {
   const searchParams = useSearchParams()
@@ -73,6 +74,19 @@ const HaematologyPageContent = () => {
   }
 
   const currentBanner = bannerContent[selectedModel as keyof typeof bannerContent] || bannerContent['default']
+
+  if (!HEMOTX_ENABLED) {
+    return (
+      <main className="flex min-h-screen items-center justify-center bg-white px-6 text-center">
+        <div>
+          <h1 className="mb-4 text-3xl font-bold text-[#0B1528]">This product is currently unavailable.</h1>
+          <Link href="/products" className="font-semibold text-[#1646AF] hover:underline">
+            Browse our products
+          </Link>
+        </div>
+      </main>
+    )
+  }
 
   return (
     <div className="min-h-screen bg-white">

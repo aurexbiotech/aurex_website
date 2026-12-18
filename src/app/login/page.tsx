@@ -453,7 +453,7 @@ export default function LoginPage() {
                           <label className="block text-xs font-bold text-[#111827]">
                             Password
                           </label>
-                          <a href="#" onClick={(e) => { e.preventDefault(); alert('Please contact HR IT Desk (+91 9543910101) to reset your employee password.') }} className="text-xs font-medium text-[#1646AF] hover:underline">
+                          <a href="#" onClick={(e) => { e.preventDefault(); alert('Please contact HR IT Desk (+91 8072 805 158) to reset your employee password.') }} className="text-xs font-medium text-[#1646AF] hover:underline">
                             Forgot Password?
                           </a>
                         </div>
@@ -1029,7 +1029,7 @@ export default function LoginPage() {
                           <label className="block text-xs font-bold text-[#111827]">
                             Security Token / Investor PIN
                           </label>
-                          <a href="#" onClick={(e) => { e.preventDefault(); alert('Please contact AUREX Investor Relations Desk (investor.relations@aurexbiotech.in / +91 9543910101) for security token verification.') }} className="text-xs font-medium text-[#0E2A6C] hover:underline">
+                          <a href="#" onClick={(e) => { e.preventDefault(); alert('Please contact AUREX Investor Relations Desk (investor.relations@aurexbiotech.in / +91 8072 805 158) for security token verification.') }} className="text-xs font-medium text-[#0E2A6C] hover:underline">
                             Request Key Access?
                           </a>
                         </div>

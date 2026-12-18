@@ -127,7 +127,7 @@ class ScrollAnimator {
     handleSocialClick(type) {
         const actions = {
             chat: () => console.log('Opening live chat...'),
-            whatsapp: () => window.open('https://wa.me/919543910101', '_blank'),
+            whatsapp: () => window.open('https://wa.me/918072805158', '_blank'),
             email: () => window.location.href = 'mailto:info@analyzebiotech.in',
             camera: () => console.log('Opening camera for product demo...'),
             linkedin: () => window.open('https://linkedin.com/company/analyzebiotech', '_blank'),

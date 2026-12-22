@@ -10,13 +10,14 @@ import Footer from '@/components/Footer'
 
 const BiochemistryPageContent = () => {
   const searchParams = useSearchParams()
-  const [selectedModel, setSelectedModel] = useState('bc-310')
+  const [selectedModel, setSelectedModel] = useState('cx300')
 
   // Check for model parameter in URL and set selected model
   useEffect(() => {
     const modelParam = searchParams.get('model')
     if (modelParam) {
-      setSelectedModel(modelParam)
+      const legacyModels: Record<string, string> = {"bc-310":"cx300","bc-410":"cx400","bc-610":"cx600","bc-810":"cx800","sa-10":"cx10","electrosis":"aion"}
+      setSelectedModel(legacyModels[modelParam] ?? modelParam)
     }
   }, [searchParams])
 
@@ -26,29 +27,29 @@ const BiochemistryPageContent = () => {
     '/images/bc120-plus.png',
   ]
   
-  const bc310Images = [
-    '/images/bc310-image-01.png',
-    '/images/bc310-image-02.png',
+  const cx300Images = [
+    '/images/cx300.webp',
+    '/images/cx3001.webp',
   ]
 
-  const bc410Images = [
-    '/images/bc410-image-01.png',
-    '/images/bc410-image-02.png',
+  const cx400Images = [
+    '/images/cx400.webp',
+    '/images/cx4001.webp',
   ]
 
-  const bc610Images = [
-    '/images/bc610-image-01.png',
-    '/images/bc610-image-02.png',
+  const cx600Images = [
+    '/images/cx600.webp',
+    '/images/cx6001.webp',
   ]
 
-  const bc810Images = [
-    '/images/bc810-image-01.png',
-    '/images/bc810-image-02.png',
+  const cx800Images = [
+    '/images/cx800.webp',
+    '/images/cx8001.webp',
   ]
 
-  const sa10Images = [
-    '/images/sa10-image-01.png',
-    '/images/sa10-image-02.png',
+  const cx10Images = [
+    '/images/cx10.webp',
+    '/images/cx101.webp',
   ]
 
   const bc15Images = [
@@ -60,11 +61,11 @@ const BiochemistryPageContent = () => {
     '/images/bc15-image-06.gif',
   ]
 
-  const electrosisImages = [
-    '/images/electrosis-image-01.png',
-    '/images/electrosis-image-02.png',
-    '/images/electrosis-image-03.png',
-    '/images/electrosis-image-04.png',
+  const aionImages = [
+    '/images/aion.webp',
+    '/images/aion1.webp',
+    '/images/aion2.webp',
+    '/images/aion3.webp',
   ]
 
   // Banner content for each product
@@ -76,33 +77,47 @@ const BiochemistryPageContent = () => {
       features: ['Biochemistry', 'ISE Module', 'Smart Sampling'],
       image: bc15Images[0]
     },
-    'bc-310': {
-      title: 'BC-310',
+    'cx300': {
+      title: 'CX300',
       subtitle: '310 T/H Biochemistry Analyzer',
       description: 'High-performance fully automated biochemistry analyzer designed for medium to high throughput laboratories with exceptional accuracy.',
       features: ['Biochemistry', 'Haematology', 'Electrolyte'],
-      image: bc310Images[0]
+      image: cx300Images[0]
     },
-    'bc-410': {
-      title: 'BC-410',
+    'cx400': {
+      title: 'CX400',
       subtitle: '400 T/H Biochemistry Analyzer',
       description: 'Advanced automation with superior performance for high-volume clinical chemistry testing with ISE integration.',
       features: ['Biochemistry', 'ISE Module', 'High Throughput'],
-      image: bc410Images[0]
+      image: cx400Images[0]
     },
-    'bc-610': {
-      title: 'BC-610',
+    'cx600': {
+      title: 'CX600',
       subtitle: '600 T/H Biochemistry Analyzer',
       description: 'Premium high-throughput analyzer delivering exceptional speed, accuracy, and reliability for large-scale laboratory operations.',
       features: ['High Throughput', 'ISE Module', 'Advanced QC'],
-      image: bc610Images[0]
+      image: cx600Images[0]
     },
-    'bc-810': {
-      title: 'BC-810',
+    'cx100': {
+      title: 'CX100',
+      subtitle: 'Biochemistry Analyzer',
+      description: 'Contact AUREX for CX100 specifications, availability and demonstrations.',
+      features: ['Clinical Chemistry'],
+      image: '/images/cx100.webp'
+    },
+    'cx1200': {
+      title: 'CX1200',
+      subtitle: 'Biochemistry Analyzer',
+      description: 'Contact AUREX for CX1200 specifications, availability and demonstrations.',
+      features: ['Clinical Chemistry'],
+      image: '/images/CX1200-Circle-Reverse.png'
+    },
+    'cx800': {
+      title: 'CX800',
       subtitle: '800 T/H Biochemistry Analyzer',
       description: 'Ultimate performance biochemistry analyzer with industry-leading throughput and precision for the most demanding laboratory environments.',
       features: ['Ultra High Throughput', 'Dual ISE', 'Smart Automation'],
-      image: bc810Images[0]
+      image: cx800Images[0]
     },
     'bc-20': {
       title: 'BC-20',
@@ -111,24 +126,24 @@ const BiochemistryPageContent = () => {
       features: ['Portable', 'Rapid Results', 'User Friendly'],
       image: productImages[0]
     },
-    'sa-10': {
-      title: 'SA-10',
+    'cx10': {
+      title: 'CX10',
       subtitle: 'Semi-Automated Analyzer',
       description: 'Cost-effective semi-automated biochemistry analyzer perfect for small to medium laboratories with essential testing capabilities.',
       features: ['Semi-Automated', 'Cost Effective', 'Reliable'],
-      image: sa10Images[0]
+      image: cx10Images[0]
     },
-    'electrosis': {
-      title: 'ELECTROSIS',
+    'aion': {
+      title: 'AION',
       subtitle: 'Electrolyte Analyzer',
       description: 'Advanced electrolyte analyzer utilizing ISE technology for precise measurement of critical electrolytes in clinical samples.',
       features: ['ISE Technology', '8 Parameters', 'Fast Results'],
-      image: '/images/electrosis-banner.png',
+      image: '/images/aion.webp',
       imageSize: 'large'
     }
   }
 
-  const currentBanner = bannerContent[selectedModel as keyof typeof bannerContent] || bannerContent['bc-310']
+  const currentBanner = bannerContent[selectedModel as keyof typeof bannerContent] || bannerContent['cx300']
 
   return (
     <div className="min-h-screen bg-white">
@@ -168,13 +183,13 @@ const BiochemistryPageContent = () => {
               </div>
 
               {/* Right - Product Image */}
-              <div className={`relative flex items-center justify-center ${selectedModel === 'electrosis' ? 'h-[300px] sm:h-[480px] lg:h-[650px]' : 'h-[240px] sm:h-[380px] lg:h-[500px]'}`}>
+              <div className={`relative flex items-center justify-center ${selectedModel === 'aion' ? 'h-[300px] sm:h-[480px] lg:h-[650px]' : 'h-[240px] sm:h-[380px] lg:h-[500px]'}`}>
                 <Image
                   src={currentBanner.image}
                   alt={`${currentBanner.title} Analyzer`}
-                  width={selectedModel === 'electrosis' ? 1000 : 600}
-                  height={selectedModel === 'electrosis' ? 1000 : 600}
-                  className={`w-auto h-auto object-contain ${selectedModel === 'electrosis' ? 'max-h-[300px] sm:max-h-[480px] lg:max-h-[650px] scale-105' : 'max-h-[240px] sm:max-h-[380px] lg:max-h-[500px]'}`}
+                  width={selectedModel === 'aion' ? 1000 : 600}
+                  height={selectedModel === 'aion' ? 1000 : 600}
+                  className={`w-auto h-auto object-contain ${selectedModel === 'aion' ? 'max-h-[300px] sm:max-h-[480px] lg:max-h-[650px] scale-105' : 'max-h-[240px] sm:max-h-[380px] lg:max-h-[500px]'}`}
                   priority
                 />
               </div>
@@ -186,21 +201,23 @@ const BiochemistryPageContent = () => {
       {/* Secondary Navigation Bar */}
       <section className="bg-gradient-to-r from-blue-600 to-cyan-600 sticky top-[58px] sm:top-[68px] z-40 shadow-lg">
         <div className="container mx-auto px-3 sm:px-6 py-3 sm:py-4">
-          <nav className="flex overflow-x-auto scrollbar-none justify-start sm:justify-center gap-4 sm:gap-8 text-white font-medium whitespace-nowrap">
+          <nav className="flex overflow-x-auto justify-start lg:justify-center gap-4 sm:gap-8 text-white font-medium whitespace-nowrap">
             <button onClick={() => setSelectedModel('bc-15')} className={`hover:text-blue-200 transition-colors ${selectedModel === 'bc-15' ? 'border-b-2 border-white' : ''}`}>BC-15</button>
-            <button onClick={() => setSelectedModel('bc-310')} className={`hover:text-blue-200 transition-colors ${selectedModel === 'bc-310' ? 'border-b-2 border-white' : ''}`}>BC-310</button>
-            <button onClick={() => setSelectedModel('bc-410')} className={`hover:text-blue-200 transition-colors ${selectedModel === 'bc-410' ? 'border-b-2 border-white' : ''}`}>BC-410</button>
-            <button onClick={() => setSelectedModel('bc-610')} className={`hover:text-blue-200 transition-colors ${selectedModel === 'bc-610' ? 'border-b-2 border-white' : ''}`}>BC-610</button>
-            <button onClick={() => setSelectedModel('bc-810')} className={`hover:text-blue-200 transition-colors ${selectedModel === 'bc-810' ? 'border-b-2 border-white' : ''}`}>BC-810</button>
+            <button onClick={() => setSelectedModel('cx300')} className={`hover:text-blue-200 transition-colors ${selectedModel === 'cx300' ? 'border-b-2 border-white' : ''}`}>CX300</button>
+            <button onClick={() => setSelectedModel('cx400')} className={`hover:text-blue-200 transition-colors ${selectedModel === 'cx400' ? 'border-b-2 border-white' : ''}`}>CX400</button>
+            <button onClick={() => setSelectedModel('cx600')} className={`hover:text-blue-200 transition-colors ${selectedModel === 'cx600' ? 'border-b-2 border-white' : ''}`}>CX600</button>
+            <button onClick={() => setSelectedModel('cx800')} className={`hover:text-blue-200 transition-colors ${selectedModel === 'cx800' ? 'border-b-2 border-white' : ''}`}>CX800</button>
+            <button onClick={() => setSelectedModel('cx100')} className={`hover:text-blue-200 transition-colors ${selectedModel === 'cx100' ? 'border-b-2 border-white' : ''}`}>CX100</button>
+            <button onClick={() => setSelectedModel('cx1200')} className={`hover:text-blue-200 transition-colors ${selectedModel === 'cx1200' ? 'border-b-2 border-white' : ''}`}>CX1200</button>
             <button onClick={() => setSelectedModel('bc-20')} className={`hover:text-blue-200 transition-colors ${selectedModel === 'bc-20' ? 'border-b-2 border-white' : ''}`}>BC-20</button>
-            <button onClick={() => setSelectedModel('sa-10')} className={`hover:text-blue-200 transition-colors ${selectedModel === 'sa-10' ? 'border-b-2 border-white' : ''}`}>SA-10</button>
-            <button onClick={() => setSelectedModel('electrosis')} className={`hover:text-blue-200 transition-colors ${selectedModel === 'electrosis' ? 'border-b-2 border-white' : ''}`}>ELECTROSIS</button>
+            <button onClick={() => setSelectedModel('cx10')} className={`hover:text-blue-200 transition-colors ${selectedModel === 'cx10' ? 'border-b-2 border-white' : ''}`}>CX10</button>
+            <button onClick={() => setSelectedModel('aion')} className={`hover:text-blue-200 transition-colors ${selectedModel === 'aion' ? 'border-b-2 border-white' : ''}`}>AION</button>
           </nav>
         </div>
       </section>
 
-      {/* BC-310 Content Section */}
-      {selectedModel === 'bc-310' && (
+      {/* CX300 Content Section */}
+      {selectedModel === 'cx300' && (
         <>
           {/* Hero Section with Image and Title */}
           <section className="bg-gradient-to-r from-blue-50 to-cyan-50 py-16">
@@ -213,7 +230,7 @@ const BiochemistryPageContent = () => {
                   transition={{ duration: 0.6 }}
                   className="space-y-6"
                 >
-                  <h2 className="text-5xl font-bold text-gray-900 mb-4">BC-310</h2>
+                  <h2 className="text-5xl font-bold text-gray-900 mb-4">CX300</h2>
                   <h3 className="text-2xl text-gray-700 mb-6">Auto Chemistry Analyzer</h3>
                   <div className="space-y-4">
                     <h4 className="text-2xl font-bold text-gray-900">Innovative Design Leads The Future</h4>
@@ -231,8 +248,8 @@ const BiochemistryPageContent = () => {
                   className="relative"
                 >
                   <Image
-                    src={bc310Images[0]}
-                    alt="BC-310 Auto Chemistry Analyzer"
+                    src={cx300Images[0]}
+                    alt="CX300 Auto Chemistry Analyzer"
                     width={400}
                     height={300}
                     className="w-full h-auto rounded-lg shadow-lg max-h-[350px] object-contain"
@@ -320,8 +337,8 @@ const BiochemistryPageContent = () => {
                   className="relative"
                 >
                   <Image
-                    src={bc310Images[1]}
-                    alt="BC-310 Features Detail"
+                    src={cx300Images[1]}
+                    alt="CX300 Features Detail"
                     width={400}
                     height={300}
                     className="w-full h-auto rounded-lg shadow-xl max-h-[350px] object-contain"
@@ -554,7 +571,7 @@ const BiochemistryPageContent = () => {
                   <div className="rounded-xl overflow-hidden shadow-2xl bg-white p-2">
                     <Image
                       src="/images/bc310-image-06.gif"
-                      alt="BC-310 Product Demo"
+                      alt="CX300 Product Demo"
                       width={400}
                       height={300}
                       className="w-full h-auto rounded-lg max-h-[300px] object-contain"
@@ -729,7 +746,7 @@ const BiochemistryPageContent = () => {
                   FOR MORE INFORMATION
                 </h3>
                 <p className="text-xl text-blue-50 mb-8">
-                  Download the complete BC-310 product brochure with detailed specifications, features, and technical information.
+                  Download the complete CX300 product brochure with detailed specifications, features, and technical information.
                 </p>
                 <button className="group bg-white text-blue-600 px-8 py-4 rounded-full font-bold text-lg shadow-xl hover:shadow-2xl hover:scale-105 transform transition-all duration-300 flex items-center justify-center mx-auto space-x-3">
                   <svg className="w-6 h-6 group-hover:animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -746,8 +763,8 @@ const BiochemistryPageContent = () => {
         </>
       )}
 
-      {/* BC-410 Content */}
-      {selectedModel === 'bc-410' && (
+      {/* CX400 Content */}
+      {selectedModel === 'cx400' && (
         <>
           {/* Hero Section with Image and Title */}
           <section className="bg-gradient-to-r from-blue-50 to-cyan-50 py-16">
@@ -760,7 +777,7 @@ const BiochemistryPageContent = () => {
                   transition={{ duration: 0.6 }}
                   className="space-y-6"
                 >
-                  <h2 className="text-5xl font-bold text-gray-900 mb-4">BC-410</h2>
+                  <h2 className="text-5xl font-bold text-gray-900 mb-4">CX400</h2>
                   <h3 className="text-2xl text-gray-700 mb-6">Auto Chemistry Analyzer</h3>
                   <div className="space-y-4">
                     <h4 className="text-2xl font-bold text-gray-900">Innovative Design Leads the Future</h4>
@@ -778,8 +795,8 @@ const BiochemistryPageContent = () => {
                   className="relative"
                 >
                   <Image
-                    src={bc410Images[0]}
-                    alt="BC-410 Auto Chemistry Analyzer"
+                    src={cx400Images[0]}
+                    alt="CX400 Auto Chemistry Analyzer"
                     width={400}
                     height={300}
                     className="w-full h-auto rounded-lg shadow-lg max-h-[350px] object-contain"
@@ -869,8 +886,8 @@ const BiochemistryPageContent = () => {
                   className="relative"
                 >
                   <Image
-                    src={bc410Images[1]}
-                    alt="BC-410 Features Detail"
+                    src={cx400Images[1]}
+                    alt="CX400 Features Detail"
                     width={400}
                     height={300}
                     className="w-full h-auto rounded-lg shadow-xl max-h-[350px] object-contain"
@@ -1057,9 +1074,9 @@ const BiochemistryPageContent = () => {
                   transition={{ duration: 0.6 }}
                   className="space-y-6"
                 >
-                  <h3 className="text-3xl font-bold text-gray-900">See BC-410 in Action</h3>
+                  <h3 className="text-3xl font-bold text-gray-900">See CX400 in Action</h3>
                   <p className="text-lg text-gray-600 leading-relaxed">
-                    Watch our advanced auto chemistry analyzer in operation. Experience the efficiency and precision of the BC-410 system with its constant 400 tests per hour capability.
+                    Watch our advanced auto chemistry analyzer in operation. Experience the efficiency and precision of the CX400 system with its constant 400 tests per hour capability.
                   </p>
                 </motion.div>
 
@@ -1073,7 +1090,7 @@ const BiochemistryPageContent = () => {
                   <div className="rounded-xl overflow-hidden shadow-2xl bg-white p-2">
                     <Image
                       src="/images/bc410-image-06.gif"
-                      alt="BC-410 Product Demo"
+                      alt="CX400 Product Demo"
                       width={400}
                       height={300}
                       className="w-full h-auto rounded-lg max-h-[300px] object-contain"
@@ -1248,7 +1265,7 @@ const BiochemistryPageContent = () => {
                   FOR MORE INFORMATION
                 </h3>
                 <p className="text-xl text-blue-50 mb-8">
-                  Download the complete BC-410 product brochure with detailed specifications, features, and technical information.
+                  Download the complete CX400 product brochure with detailed specifications, features, and technical information.
                 </p>
                 <button className="group bg-white text-blue-600 px-8 py-4 rounded-full font-bold text-lg shadow-xl hover:shadow-2xl hover:scale-105 transform transition-all duration-300 flex items-center justify-center mx-auto space-x-3">
                   <svg className="w-6 h-6 group-hover:animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1265,8 +1282,8 @@ const BiochemistryPageContent = () => {
         </>
       )}
 
-      {/* BC-610 Content Section */}
-      {selectedModel === 'bc-610' && (
+      {/* CX600 Content Section */}
+      {selectedModel === 'cx600' && (
         <>
           {/* Hero Section with Image and Title */}
           <section className="bg-gradient-to-r from-blue-50 to-cyan-50 py-16">
@@ -1279,7 +1296,7 @@ const BiochemistryPageContent = () => {
                   transition={{ duration: 0.6 }}
                   className="space-y-6"
                 >
-                  <h2 className="text-5xl font-bold text-gray-900 mb-4">BC-610</h2>
+                  <h2 className="text-5xl font-bold text-gray-900 mb-4">CX600</h2>
                   <h3 className="text-2xl text-gray-700 mb-6">Fully Automated Chemistry Analyzer</h3>
                   <div className="space-y-4">
                     <h4 className="text-2xl font-bold text-gray-900">Innovative Design Leads the Future</h4>
@@ -1297,8 +1314,8 @@ const BiochemistryPageContent = () => {
                   className="relative"
                 >
                   <Image
-                    src={bc610Images[0]}
-                    alt="BC-610 Fully Automated Chemistry Analyzer"
+                    src={cx600Images[0]}
+                    alt="CX600 Fully Automated Chemistry Analyzer"
                     width={400}
                     height={300}
                     className="w-full h-auto rounded-lg shadow-lg max-h-[350px] object-contain"
@@ -1386,8 +1403,8 @@ const BiochemistryPageContent = () => {
                   className="relative"
                 >
                   <Image
-                    src={bc610Images[1]}
-                    alt="BC-610 Features Detail"
+                    src={cx600Images[1]}
+                    alt="CX600 Features Detail"
                     width={400}
                     height={300}
                     className="w-full h-auto rounded-lg shadow-xl max-h-[350px] object-contain"
@@ -1581,7 +1598,7 @@ const BiochemistryPageContent = () => {
                     <div>
                       <h4 className="text-2xl font-bold text-gray-900 mb-4">Biotra 600 in Action</h4>
                       <p className="text-gray-700 leading-relaxed">
-                        Experience the precision and efficiency of the BC-610 Fully Automated Chemistry Analyzer in real-time operation, delivering accurate results with unmatched reliability.
+                        Experience the precision and efficiency of the CX600 Fully Automated Chemistry Analyzer in real-time operation, delivering accurate results with unmatched reliability.
                       </p>
                     </div>
                   </div>
@@ -1597,7 +1614,7 @@ const BiochemistryPageContent = () => {
                   <div className="rounded-xl overflow-hidden shadow-2xl bg-white p-2">
                     <Image
                       src="/images/bc610-image-06.gif"
-                      alt="BC-610 Product Demo"
+                      alt="CX600 Product Demo"
                       width={400}
                       height={300}
                       className="w-full h-auto rounded-lg max-h-[300px] object-contain"
@@ -1772,7 +1789,7 @@ const BiochemistryPageContent = () => {
                   FOR MORE INFORMATION
                 </h3>
                 <p className="text-xl text-blue-50 mb-8">
-                  Download the complete BC-610 product brochure with detailed specifications, features, and technical information.
+                  Download the complete CX600 product brochure with detailed specifications, features, and technical information.
                 </p>
                 <button className="group bg-white text-blue-600 px-8 py-4 rounded-full font-bold text-lg shadow-xl hover:shadow-2xl hover:scale-105 transform transition-all duration-300 flex items-center justify-center mx-auto space-x-3">
                   <svg className="w-6 h-6 group-hover:animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1789,8 +1806,8 @@ const BiochemistryPageContent = () => {
         </>
       )}
 
-      {/* BC-810 Content Section */}
-      {selectedModel === 'bc-810' && (
+      {/* CX800 Content Section */}
+      {selectedModel === 'cx800' && (
         <>
           {/* Hero Section with Image and Title */}
           <section className="bg-gradient-to-r from-blue-50 to-cyan-50 py-16">
@@ -1803,7 +1820,7 @@ const BiochemistryPageContent = () => {
                   transition={{ duration: 0.6 }}
                   className="space-y-6"
                 >
-                  <h2 className="text-5xl font-bold text-gray-900 mb-4">BC-810</h2>
+                  <h2 className="text-5xl font-bold text-gray-900 mb-4">CX800</h2>
                   <h3 className="text-2xl text-gray-700 mb-6">Fully Automated Chemistry Analyzer</h3>
                   <div className="space-y-4">
                     <h4 className="text-2xl font-bold text-gray-900">Innovative Design Leads the Future</h4>
@@ -1821,8 +1838,8 @@ const BiochemistryPageContent = () => {
                   className="relative"
                 >
                   <Image
-                    src={bc810Images[0]}
-                    alt="BC-810 Fully Automated Chemistry Analyzer"
+                    src={cx800Images[0]}
+                    alt="CX800 Fully Automated Chemistry Analyzer"
                     width={400}
                     height={300}
                     className="w-full h-auto rounded-lg shadow-lg max-h-[350px] object-contain"
@@ -1910,8 +1927,8 @@ const BiochemistryPageContent = () => {
                   className="relative"
                 >
                   <Image
-                    src={bc810Images[1]}
-                    alt="BC-810 Features Detail"
+                    src={cx800Images[1]}
+                    alt="CX800 Features Detail"
                     width={400}
                     height={300}
                     className="w-full h-auto rounded-lg shadow-xl max-h-[350px] object-contain"
@@ -2105,7 +2122,7 @@ const BiochemistryPageContent = () => {
                     <div>
                       <h4 className="text-2xl font-bold text-gray-900 mb-4">Biotra 800 in Action</h4>
                       <p className="text-gray-700 leading-relaxed">
-                        Experience the precision and efficiency of the BC-810 Fully Automated Chemistry Analyzer in real-time operation, delivering accurate results with unmatched reliability.
+                        Experience the precision and efficiency of the CX800 Fully Automated Chemistry Analyzer in real-time operation, delivering accurate results with unmatched reliability.
                       </p>
                     </div>
                   </div>
@@ -2121,7 +2138,7 @@ const BiochemistryPageContent = () => {
                   <div className="rounded-xl overflow-hidden shadow-2xl bg-white p-2">
                     <Image
                       src="/images/bc810-image-06.gif"
-                      alt="BC-810 Product Demo"
+                      alt="CX800 Product Demo"
                       width={400}
                       height={300}
                       className="w-full h-auto rounded-lg max-h-[300px] object-contain"
@@ -2296,7 +2313,7 @@ const BiochemistryPageContent = () => {
                   FOR MORE INFORMATION
                 </h3>
                 <p className="text-xl text-blue-50 mb-8">
-                  Download the complete BC-810 product brochure with detailed specifications, features, and technical information.
+                  Download the complete CX800 product brochure with detailed specifications, features, and technical information.
                 </p>
                 <button className="group bg-white text-blue-600 px-8 py-4 rounded-full font-bold text-lg shadow-xl hover:shadow-2xl hover:scale-105 transform transition-all duration-300 flex items-center justify-center mx-auto space-x-3">
                   <svg className="w-6 h-6 group-hover:animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -2313,8 +2330,8 @@ const BiochemistryPageContent = () => {
         </>
       )}
 
-      {/* SA-10 Content Section */}
-      {selectedModel === 'sa-10' && (
+      {/* CX10 Content Section */}
+      {selectedModel === 'cx10' && (
         <>
           {/* Hero Section with Image and Title */}
           <section className="bg-gradient-to-r from-blue-50 to-cyan-50 py-16">
@@ -2345,8 +2362,8 @@ const BiochemistryPageContent = () => {
                   className="relative"
                 >
                   <Image
-                    src={sa10Images[0]}
-                    alt="Biotra SA-10 Semi-Automated Biochemistry Analyzer"
+                    src={cx10Images[0]}
+                    alt="Biotra CX10 Semi-Automated Biochemistry Analyzer"
                     width={400}
                     height={300}
                     className="w-full h-auto rounded-lg shadow-lg max-h-[350px] object-contain"
@@ -2512,7 +2529,7 @@ const BiochemistryPageContent = () => {
                   className="relative"
                 >
                   <Image
-                    src={sa10Images[1]}
+                    src={cx10Images[1]}
                     alt="Multifunctional Incubators"
                     width={400}
                     height={300}
@@ -2840,7 +2857,7 @@ const BiochemistryPageContent = () => {
                   FOR MORE INFORMATION
                 </h3>
                 <p className="text-xl text-blue-50 mb-8">
-                  Download the complete SA-10 product brochure with detailed specifications, features, and technical information.
+                  Download the complete CX10 product brochure with detailed specifications, features, and technical information.
                 </p>
                 <button className="group bg-white text-blue-600 px-8 py-4 rounded-full font-bold text-lg shadow-xl hover:shadow-2xl hover:scale-105 transform transition-all duration-300 flex items-center justify-center mx-auto space-x-3">
                   <svg className="w-6 h-6 group-hover:animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -3312,8 +3329,8 @@ const BiochemistryPageContent = () => {
         </>
       )}
 
-      {/* ELECTROSIS Content Section */}
-      {selectedModel === 'electrosis' && (
+      {/* AION Content Section */}
+      {selectedModel === 'aion' && (
         <>
           {/* Hero Section with Image and Title */}
           <section className="bg-gradient-to-r from-[#F6F8FB] to-white py-16">
@@ -3326,12 +3343,12 @@ const BiochemistryPageContent = () => {
                   transition={{ duration: 0.6 }}
                   className="space-y-6"
                 >
-                  <h2 className="text-5xl font-bold text-gray-900 mb-4">ELECTROSIS</h2>
+                  <h2 className="text-5xl font-bold text-gray-900 mb-4">AION</h2>
                   <h3 className="text-2xl text-gray-700 mb-6">Electrolyte Analyzer</h3>
                   <div className="space-y-4">
                     <h4 className="text-2xl font-bold text-gray-900">Precision Meets Simplicity in Electrolyte Testing</h4>
                     <p className="text-lg text-gray-600">
-                      Electrosis is a state-of-the-art Electrolyte Analyzer designed to deliver accurate, reliable, and efficient results in real time. Built with advanced ion-selective electrode (ISE) technology, it offers seamless electrolyte analysis with minimal operator effort—ideal for clinical laboratories, emergency units, and diagnostic centers.
+                      AION is a state-of-the-art Electrolyte Analyzer designed to deliver accurate, reliable, and efficient results in real time. Built with advanced ion-selective electrode (ISE) technology, it offers seamless electrolyte analysis with minimal operator effort—ideal for clinical laboratories, emergency units, and diagnostic centers.
                     </p>
                   </div>
                 </motion.div>
@@ -3344,8 +3361,8 @@ const BiochemistryPageContent = () => {
                   className="relative"
                 >
                   <Image
-                    src={electrosisImages[0]}
-                    alt="Electrosis Electrolyte Analyzer"
+                    src={aionImages[0]}
+                    alt="AION Electrolyte Analyzer"
                     width={400}
                     height={300}
                     className="w-full h-auto rounded-lg shadow-lg max-h-[350px] object-contain"
@@ -3453,8 +3470,8 @@ const BiochemistryPageContent = () => {
                   className="relative"
                 >
                   <Image
-                    src={electrosisImages[1]}
-                    alt="Electrosis Features Detail"
+                    src={aionImages[1]}
+                    alt="AION Features Detail"
                     width={400}
                     height={300}
                     className="w-full h-auto rounded-lg shadow-xl max-h-[400px] object-contain"
@@ -3476,8 +3493,8 @@ const BiochemistryPageContent = () => {
                   className="relative"
                 >
                   <Image
-                    src={electrosisImages[2]}
-                    alt="Electrosis Reagent System"
+                    src={aionImages[2]}
+                    alt="AION Reagent System"
                     width={400}
                     height={300}
                     className="w-full h-auto rounded-lg shadow-xl max-h-[350px] object-contain"
@@ -3584,7 +3601,7 @@ const BiochemistryPageContent = () => {
             </div>
           </section>
 
-          {/* Why Choose Electrosis Section - Image Right */}
+          {/* Why Choose AION Section - Image Right */}
           <section className="py-16 bg-gradient-to-br from-[#F6F8FB] to-white">
             <div className="container mx-auto px-6">
               <div className="grid md:grid-cols-2 gap-12 items-center">
@@ -3595,7 +3612,7 @@ const BiochemistryPageContent = () => {
                   transition={{ duration: 0.6 }}
                   className="space-y-8"
                 >
-                  <h3 className="text-3xl font-bold text-gray-900 mb-6">✅ Why Choose Electrosis?</h3>
+                  <h3 className="text-3xl font-bold text-gray-900 mb-6">✅ Why Choose AION?</h3>
 
                   <div className="space-y-4">
                     <div className="flex items-start space-x-3">
@@ -3629,8 +3646,8 @@ const BiochemistryPageContent = () => {
                   className="relative"
                 >
                   <Image
-                    src={electrosisImages[3]}
-                    alt="Electrosis in Laboratory Setting"
+                    src={aionImages[3]}
+                    alt="AION in Laboratory Setting"
                     width={400}
                     height={300}
                     className="w-full h-auto rounded-lg shadow-xl max-h-[400px] object-contain"
@@ -3717,10 +3734,10 @@ const BiochemistryPageContent = () => {
                 </h3>
                 <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-8 shadow-2xl">
                   <p className="text-lg text-white leading-relaxed mb-6">
-                    Electrosis is a <span className="font-bold text-blue-200">next-generation, fully automated electrolyte analyzer</span>, engineered to deliver high-precision, clinically reproducible results in real time. Incorporating advanced <span className="font-bold text-blue-200">Ion-Selective Electrode (ISE) technology</span>, the system ensures rapid and accurate quantification of key electrolytes—<span className="font-bold">sodium (Na⁺), potassium (K⁺), chloride (Cl⁻), calcium (Ca²⁺), and lithium (Li⁺)</span>—from diverse biological matrices including whole blood, serum, plasma, and urine.
+                    AION is a <span className="font-bold text-blue-200">next-generation, fully automated electrolyte analyzer</span>, engineered to deliver high-precision, clinically reproducible results in real time. Incorporating advanced <span className="font-bold text-blue-200">Ion-Selective Electrode (ISE) technology</span>, the system ensures rapid and accurate quantification of key electrolytes—<span className="font-bold">sodium (Na⁺), potassium (K⁺), chloride (Cl⁻), calcium (Ca²⁺), and lithium (Li⁺)</span>—from diverse biological matrices including whole blood, serum, plasma, and urine.
                   </p>
                   <p className="text-lg text-white leading-relaxed mb-6">
-                    Designed for <span className="font-bold text-blue-200">minimal operator dependency</span> and streamlined workflow integration, Electrosis is ideally suited for high-throughput diagnostic environments, including critical care units (CCUs), emergency departments, and clinical core laboratories. Its robust analytical algorithms and automated calibration systems minimize drift, ensuring consistent analytical fidelity, even under intensive usage.
+                    Designed for <span className="font-bold text-blue-200">minimal operator dependency</span> and streamlined workflow integration, AION is ideally suited for high-throughput diagnostic environments, including critical care units (CCUs), emergency departments, and clinical core laboratories. Its robust analytical algorithms and automated calibration systems minimize drift, ensuring consistent analytical fidelity, even under intensive usage.
                   </p>
                   <p className="text-lg text-white leading-relaxed">
                     The analyzer&apos;s <span className="font-bold text-blue-200">micro-volume sampling capabilities</span>, intuitive touchscreen interface, and maintenance-free reagent pack system make it an optimal solution for modern laboratories that prioritize efficiency, traceability, and diagnostic accuracy.
@@ -3743,7 +3760,7 @@ const BiochemistryPageContent = () => {
                   FOR MORE INFORMATION
                 </h3>
                 <p className="text-xl text-blue-100 mb-8">
-                  Download the complete ELECTROSIS product brochure with detailed specifications, features, and technical information.
+                  Download the complete AION product brochure with detailed specifications, features, and technical information.
                 </p>
                 <button className="group bg-white text-[#1646AF] px-8 py-4 rounded-full font-bold text-lg shadow-xl hover:shadow-2xl hover:scale-105 transform transition-all duration-300 flex items-center justify-center mx-auto space-x-3">
                   <svg className="w-6 h-6 group-hover:animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -3761,7 +3778,7 @@ const BiochemistryPageContent = () => {
       )}
 
       {/* Main Content Section - Show for other models */}
-      {selectedModel !== 'bc-310' && selectedModel !== 'bc-410' && selectedModel !== 'bc-610' && selectedModel !== 'bc-810' && selectedModel !== 'sa-10' && selectedModel !== 'bc-15' && selectedModel !== 'electrosis' && (
+      {selectedModel !== 'cx100' && selectedModel !== 'cx1200' && selectedModel !== 'cx300' && selectedModel !== 'cx400' && selectedModel !== 'cx600' && selectedModel !== 'cx800' && selectedModel !== 'cx10' && selectedModel !== 'bc-15' && selectedModel !== 'aion' && (
       <section className="py-16">
         <div className="container mx-auto px-6">
           <div className="max-w-4xl mx-auto">

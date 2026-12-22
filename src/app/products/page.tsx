@@ -6,7 +6,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
 import Footer from '@/components/Footer'
-import { HEMOTX_ENABLED } from '@/lib/productAvailability'
+import { HAEMATOLOGY_ENABLED } from '@/lib/productAvailability'
 import { Microscope, Settings, Cpu, Shield, Users, Award, Globe, TrendingUp, Beaker, TestTube, Activity, Zap, Droplet, Leaf, HeartPulse, BarChart3, FlaskRound } from 'lucide-react'
 
 // Type definitions
@@ -45,14 +45,14 @@ const clinicalDiagnosticsModels = [
   { id: 'dermatology', name: 'Dermatology', fullName: 'Dermatology Solutions', link: '/products/dermatology' },
   { id: 'pathology', name: 'Pathology', fullName: 'Pathology Solutions', link: '/products/pathology' },
   { id: 'haematology', name: 'Haematology', fullName: 'Haematology Systems', link: '/products/haematology' },
-  { id: 'electrolyte', name: 'Electrolyte', fullName: 'Electrolyte Analysis', link: '/products/biochemistry?model=electrosis' },
+  { id: 'electrolyte', name: 'Electrolyte', fullName: 'Electrolyte Analysis', link: '/products/biochemistry?model=aion' },
   { id: 'immunology-serology', name: 'Immunology and Serology', fullName: 'Immunology and Serology Testing' },
   { id: 'microbiology', name: 'Microbiology', fullName: 'Microbiology Diagnostics' },
   { id: 'molecular-diagnostics', name: 'Molecular Diagnostics', fullName: 'Molecular Diagnostics Technology' },
 
   { id: 'immunoassay', name: 'Immunoassay (FC-2100)', fullName: 'Chemiluminescence Immunoassay Systems', link: '/products/fc-2100' },
   { id: 'advanced', name: 'Advanced', fullName: 'Advanced Diagnostic Solutions' }
-].filter((model) => HEMOTX_ENABLED || model.id !== 'haematology')
+].filter((model) => HAEMATOLOGY_ENABLED || model.id !== 'haematology')
 
 // Content data for each products section
 const productsContent = {
@@ -320,8 +320,8 @@ const HeroSwiper = memo(({ currentSlide, setCurrentSlide }: {
         { id: 'biochemistry', name: 'Biochemistry', link: '/products/biochemistry' },
         { id: 'dermatology', name: 'Dermatology', link: '/products/dermatology' },
         { id: 'pathology', name: 'Pathology', link: '/products/pathology' },
-        ...(HEMOTX_ENABLED ? [{ id: 'haematology', name: 'Haematology', link: '/products/haematology' }] : []),
-        { id: 'electrolyte', name: 'Electrolyte', link: '/products/biochemistry?model=electrosis' }
+        ...(HAEMATOLOGY_ENABLED ? [{ id: 'haematology', name: 'Haematology', link: '/products/haematology' }] : []),
+        { id: 'electrolyte', name: 'Electrolyte', link: '/products/biochemistry?model=aion' }
       ]
     },
     {
@@ -805,7 +805,8 @@ function ProductsPageContent() {
     const sectionParam = searchParams.get('section')
     if (modelParam) {
       setActiveSection('clinical-diagnostics')
-      setSelectedModel(modelParam)
+      const legacyModels: Record<string, string> = {"bc-310":"cx300","bc-410":"cx400","bc-610":"cx600","bc-810":"cx800","sa-10":"cx10","electrosis":"aion"}
+      setSelectedModel(legacyModels[modelParam] ?? modelParam)
       setTimeout(() => {
         const el = document.getElementById('diagnostic-subdivisions')
         if (el) {
@@ -865,7 +866,7 @@ function ProductsPageContent() {
                     else if (model.id === 'dermatology') router.push('/products/dermatology')
                     else if (model.id === 'pathology') router.push('/products/pathology')
                     else if (model.id === 'haematology') router.push('/products/haematology')
-                    else if (model.id === 'electrolyte') router.push('/products/biochemistry?model=electrosis')
+                    else if (model.id === 'electrolyte') router.push('/products/biochemistry?model=aion')
                     else if (model.id === 'immunoassay') router.push('/products/fc-2100')
                     else setSelectedModel(model.id)
                   }}
@@ -945,7 +946,7 @@ function ProductsPageContent() {
                   </div>
                   
                   {/* Vertical Navigation next to image */}
-                  <div className="hidden xl:flex flex-col gap-2 ml-4">
+                  <div className="hidden xl:grid grid-cols-2 gap-2 ml-4">
                     <motion.button
                       onClick={() => router.push('/products/biochemistry?model=bc-15')}
                       whileHover={{ scale: 1.1, x: -5 }}
@@ -958,47 +959,67 @@ function ProductsPageContent() {
                     </motion.button>
 
                     <motion.button
-                      onClick={() => router.push('/products/biochemistry?model=bc-310')}
+                      onClick={() => router.push('/products/biochemistry?model=cx300')}
                       whileHover={{ scale: 1.1, x: -5 }}
                       whileTap={{ scale: 0.95 }}
                       style={{ backgroundColor: '#D3D3D3' }}
                       className="w-12 h-12 rounded-xl shadow-lg flex items-center justify-center text-xs font-bold transition-all duration-300 text-gray-700 hover:bg-gradient-to-br hover:from-[#133C99] hover:to-[#1646AF] hover:text-white"
-                      title="BC-310"
+                      title="CX300"
                     >
-                      <span className="text-[9px] text-center leading-tight">BC-310</span>
+                      <span className="text-[9px] text-center leading-tight">CX300</span>
                     </motion.button>
 
                     <motion.button
-                      onClick={() => router.push('/products/biochemistry?model=bc-410')}
+                      onClick={() => router.push('/products/biochemistry?model=cx400')}
                       whileHover={{ scale: 1.1, x: -5 }}
                       whileTap={{ scale: 0.95 }}
                       style={{ backgroundColor: '#D3D3D3' }}
                       className="w-12 h-12 rounded-xl shadow-lg flex items-center justify-center text-xs font-bold transition-all duration-300 text-gray-700 hover:bg-gradient-to-br hover:from-[#133C99] hover:to-[#1646AF] hover:text-white"
-                      title="BC-410"
+                      title="CX400"
                     >
-                      <span className="text-[9px] text-center leading-tight">BC-410</span>
+                      <span className="text-[9px] text-center leading-tight">CX400</span>
                     </motion.button>
 
                     <motion.button
-                      onClick={() => router.push('/products/biochemistry?model=bc-610')}
+                      onClick={() => router.push('/products/biochemistry?model=cx600')}
                       whileHover={{ scale: 1.1, x: -5 }}
                       whileTap={{ scale: 0.95 }}
                       style={{ backgroundColor: '#D3D3D3' }}
                       className="w-12 h-12 rounded-xl shadow-lg flex items-center justify-center text-xs font-bold transition-all duration-300 text-gray-700 hover:bg-gradient-to-br hover:from-[#133C99] hover:to-[#1646AF] hover:text-white"
-                      title="BC-610"
+                      title="CX600"
                     >
-                      <span className="text-[9px] text-center leading-tight">BC-610</span>
+                      <span className="text-[9px] text-center leading-tight">CX600</span>
                     </motion.button>
 
                     <motion.button
-                      onClick={() => router.push('/products/biochemistry?model=bc-810')}
+                      onClick={() => router.push('/products/biochemistry?model=cx800')}
                       whileHover={{ scale: 1.1, x: -5 }}
                       whileTap={{ scale: 0.95 }}
                       style={{ backgroundColor: '#D3D3D3' }}
                       className="w-12 h-12 rounded-xl shadow-lg flex items-center justify-center text-xs font-bold transition-all duration-300 text-gray-700 hover:bg-gradient-to-br hover:from-[#133C99] hover:to-[#1646AF] hover:text-white"
-                      title="BC-810"
+                      title="CX800"
                     >
-                      <span className="text-[9px] text-center leading-tight">BC-810</span>
+                      <span className="text-[9px] text-center leading-tight">CX800</span>
+                    </motion.button>
+                    <motion.button
+                      onClick={() => router.push('/products/biochemistry?model=cx100')}
+                      whileHover={{ scale: 1.1, x: -5 }}
+                      whileTap={{ scale: 0.95 }}
+                      style={{ backgroundColor: '#D3D3D3' }}
+                      className="w-12 h-12 rounded-xl shadow-lg flex items-center justify-center text-xs font-bold transition-all duration-300 text-gray-700 hover:bg-gradient-to-br hover:from-[#133C99] hover:to-[#1646AF] hover:text-white"
+                      title="CX100"
+                    >
+                      <span className="text-[9px] text-center leading-tight">CX100</span>
+                    </motion.button>
+                    <motion.button
+                      onClick={() => router.push('/products/biochemistry?model=cx1200')}
+                      whileHover={{ scale: 1.1, x: -5 }}
+                      whileTap={{ scale: 0.95 }}
+                      style={{ backgroundColor: '#D3D3D3' }}
+                      className="w-12 h-12 rounded-xl shadow-lg flex items-center justify-center text-xs font-bold transition-all duration-300 text-gray-700 hover:bg-gradient-to-br hover:from-[#133C99] hover:to-[#1646AF] hover:text-white"
+                      title="CX1200"
+                    >
+                      <span className="text-[9px] text-center leading-tight">CX1200</span>
                     </motion.button>
 
                     <motion.button
@@ -1013,25 +1034,25 @@ function ProductsPageContent() {
                     </motion.button>
 
                     <motion.button
-                      onClick={() => router.push('/products/biochemistry?model=sa-10')}
+                      onClick={() => router.push('/products/biochemistry?model=cx10')}
                       whileHover={{ scale: 1.1, x: -5 }}
                       whileTap={{ scale: 0.95 }}
                       style={{ backgroundColor: '#D3D3D3' }}
                       className="w-12 h-12 rounded-xl shadow-lg flex items-center justify-center text-xs font-bold transition-all duration-300 text-gray-700 hover:bg-gradient-to-br hover:from-[#133C99] hover:to-[#1646AF] hover:text-white"
-                      title="SA-10"
+                      title="CX10"
                     >
-                      <span className="text-[9px] text-center leading-tight">SA-10</span>
+                      <span className="text-[9px] text-center leading-tight">CX10</span>
                     </motion.button>
 
                     <motion.button
-                      onClick={() => router.push('/products/biochemistry?model=electrosis')}
+                      onClick={() => router.push('/products/biochemistry?model=aion')}
                       whileHover={{ scale: 1.1, x: -5 }}
                       whileTap={{ scale: 0.95 }}
                       style={{ backgroundColor: '#D3D3D3' }}
                       className="w-12 h-12 rounded-xl shadow-lg flex items-center justify-center text-xs font-bold transition-all duration-300 text-[#1646AF] hover:bg-[#1646AF] hover:text-white"
-                      title="ELECTROSIS"
+                      title="AION"
                     >
-                      <span className="text-[8px] text-center leading-tight">ELEC</span>
+                      <span className="text-[8px] text-center leading-tight">AION</span>
                     </motion.button>
                   </div>
                 </motion.div>
@@ -1042,7 +1063,7 @@ function ProductsPageContent() {
       )}
 
       {/* Haematology Special Content */}
-      {HEMOTX_ENABLED && activeSection === 'clinical-diagnostics' && selectedModel === 'haematology' && (
+      {HAEMATOLOGY_ENABLED && activeSection === 'clinical-diagnostics' && selectedModel === 'haematology' && (
         <section className="py-16 bg-gradient-to-br from-gray-50 to-white relative">
           <div className="container mx-auto px-6">
             <motion.div
@@ -1101,36 +1122,36 @@ function ProductsPageContent() {
                   {/* Navigation Buttons */}
                   <div className="flex flex-col gap-2 ml-4">
                     <motion.button
-                      onClick={() => router.push('/products/haematology?model=hemotxpro')}
+                      onClick={() => router.push('/products/haematology?model=hx3')}
                       whileHover={{ scale: 1.1, x: -5 }}
                       whileTap={{ scale: 0.95 }}
                       style={{ backgroundColor: '#D3D3D3' }}
                       className="w-12 h-12 rounded-xl shadow-lg flex items-center justify-center text-xs font-bold transition-all duration-300 text-gray-700 hover:bg-gradient-to-br hover:from-red-600 hover:to-pink-600 hover:text-white"
-                      title="HemotxPro"
+                      title="HX3"
                     >
-                      <span className="text-[7px] text-center leading-tight">Hemotx<br/>Pro</span>
+                      <span className="text-[7px] text-center leading-tight">HX3</span>
                     </motion.button>
 
                     <motion.button
-                      onClick={() => router.push('/products/haematology?model=hemotxi5')}
+                      onClick={() => router.push('/products/haematology?model=hx5')}
                       whileHover={{ scale: 1.1, x: -5 }}
                       whileTap={{ scale: 0.95 }}
                       style={{ backgroundColor: '#D3D3D3' }}
                       className="w-12 h-12 rounded-xl shadow-lg flex items-center justify-center text-xs font-bold transition-all duration-300 text-gray-700 hover:bg-gradient-to-br hover:from-red-600 hover:to-pink-600 hover:text-white"
-                      title="Hemotx i5"
+                      title="HX5"
                     >
-                      <span className="text-[7px] text-center leading-tight">Hemotx<br/>i5</span>
+                      <span className="text-[7px] text-center leading-tight">HX5</span>
                     </motion.button>
 
                     <motion.button
-                      onClick={() => router.push('/products/haematology?model=hemotxi')}
+                      onClick={() => router.push('/products/haematology?model=hx5i')}
                       whileHover={{ scale: 1.1, x: -5 }}
                       whileTap={{ scale: 0.95 }}
                       style={{ backgroundColor: '#D3D3D3' }}
                       className="w-12 h-12 rounded-xl shadow-lg flex items-center justify-center text-xs font-bold transition-all duration-300 text-gray-700 hover:bg-gradient-to-br hover:from-red-600 hover:to-pink-600 hover:text-white"
-                      title="Hemotx i"
+                      title="HX5i"
                     >
-                      <span className="text-[7px] text-center leading-tight">Hemotx<br/>i</span>
+                      <span className="text-[7px] text-center leading-tight">HX5i</span>
                     </motion.button>
                   </div>
                 </motion.div>
@@ -1159,10 +1180,10 @@ function ProductsPageContent() {
                   className="space-y-6"
                 >
                   <h2 className="text-3xl md:text-4xl font-bold text-[#0B1528] mb-6">
-                    ELECTROSIS Precision Electrolyte Analysis
+                    AION Precision Electrolyte Analysis
                   </h2>
                   <p className="text-lg text-gray-700 leading-relaxed mb-6">
-                    AUREX delivers the next-generation ELECTROSIS fully automated electrolyte analyzer, engineered for rapid, accurate quantification of key electrolytes (Na⁺, K⁺, Cl⁻, Ca⁺⁺, Li⁺) with minimal operator maintenance.
+                    AUREX delivers the next-generation AION fully automated electrolyte analyzer, engineered for rapid, accurate quantification of key electrolytes (Na⁺, K⁺, Cl⁻, Ca⁺⁺, Li⁺) with minimal operator maintenance.
                   </p>
                   <p className="text-lg text-gray-700 leading-relaxed mb-8 font-semibold italic text-[#1646AF]">
                     Advanced Ion-Selective Electrode (ISE) technology engineered for clinical accuracy, fast turnaround, and zero maintenance.
@@ -1172,7 +1193,7 @@ function ProductsPageContent() {
                   <motion.button
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
-                    onClick={() => router.push('/products/biochemistry?model=electrosis')}
+                    onClick={() => router.push('/products/biochemistry?model=aion')}
                     className="px-8 py-4 bg-gradient-to-r from-[#133C99] to-[#1646AF] text-white font-semibold rounded-lg shadow-lg hover:shadow-xl hover:from-[#0B1528] hover:to-[#133C99] transition-all duration-300 cursor-pointer"
                   >
                     Learn More
@@ -1188,8 +1209,8 @@ function ProductsPageContent() {
                 >
                   <div className="relative rounded-2xl overflow-hidden shadow-2xl bg-white p-4 flex-1 flex items-center justify-center">
                     <Image
-                      src="/images/electrosis-banner.png"
-                      alt="ELECTROSIS Electrolyte Analyzer"
+                      src="/images/aion.webp"
+                      alt="AION Electrolyte Analyzer"
                       width={800}
                       height={600}
                       className="w-full h-auto object-contain max-h-[380px]"
@@ -1199,14 +1220,14 @@ function ProductsPageContent() {
                   {/* Vertical Navigation next to image */}
                   <div className="hidden xl:flex flex-col gap-2 ml-4">
                     <motion.button
-                      onClick={() => router.push('/products/biochemistry?model=electrosis')}
+                      onClick={() => router.push('/products/biochemistry?model=aion')}
                       whileHover={{ scale: 1.1, x: -5 }}
                       whileTap={{ scale: 0.95 }}
                       style={{ backgroundColor: '#D3D3D3' }}
                       className="w-12 h-12 rounded-xl shadow-lg flex items-center justify-center text-xs font-bold transition-all duration-300 text-[#1646AF] hover:bg-[#1646AF] hover:text-white cursor-pointer"
-                      title="ELECTROSIS"
+                      title="AION"
                     >
-                      <span className="text-[8px] text-center leading-tight font-bold">ELEC</span>
+                      <span className="text-[8px] text-center leading-tight font-bold">AION</span>
                     </motion.button>
                   </div>
                 </motion.div>

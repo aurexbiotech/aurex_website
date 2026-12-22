@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import DirectionalNavButtons from './DirectionalNavButtons'
-import { HEMOTX_ENABLED } from '@/lib/productAvailability'
+import { HAEMATOLOGY_ENABLED } from '@/lib/productAvailability'
 import { 
   Microscope, 
   Activity, 
@@ -32,16 +32,16 @@ const clinicalDiagnosticsModels = [
     name: 'Haematology', 
     fullName: 'Haematology Systems',
     description: 'Advanced haematology analyzers engineered for precise 5-part WBC differentiation, smart flagging, and high-throughput CBC analysis.',
-    image: '/images/hemotxi5-main.png',
+    image: '/images/hx5.webp',
     link: '/products/haematology'
   },
   { 
     id: 'electrolyte', 
     name: 'Electrolyte', 
     fullName: 'Electrolyte Analysis',
-    description: 'Next-generation ELECTROSIS electrolyte analyzer utilizing advanced ISE technology for rapid, precise ion quantification.',
-    image: '/images/electrosis-banner.png',
-    link: '/products/biochemistry?model=electrosis'
+    description: 'Next-generation AION electrolyte analyzer utilizing advanced ISE technology for rapid, precise ion quantification.',
+    image: '/images/aion.webp',
+    link: '/products/biochemistry?model=aion'
   },
   { 
     id: 'dermatology', 
@@ -62,7 +62,7 @@ const clinicalDiagnosticsModels = [
 ]
 
 const availableClinicalDiagnosticsModels = clinicalDiagnosticsModels.filter(
-  (model) => HEMOTX_ENABLED || model.id !== 'haematology'
+  (model) => HAEMATOLOGY_ENABLED || model.id !== 'haematology'
 )
 
 const productSlides = [

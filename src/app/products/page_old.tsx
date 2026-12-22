@@ -38,12 +38,12 @@ const productsSubNavigation = [
 
 // Clinical Diagnostics subdivisions
 const clinicalDiagnosticsModels = [
-  { id: 'BC-410', name: 'BC-410', fullName: 'Auto Hematology Analyzer' },
-  { id: 'BC-610', name: 'BC-610', fullName: 'Semi-Auto Hematology Analyzer' },
-  { id: 'BC-810', name: 'BC-810', fullName: 'Auto Chemistry Analyzer' }
+  { id: 'CX400', name: 'CX400', fullName: 'Auto Hematology Analyzer' },
+  { id: 'CX600', name: 'CX600', fullName: 'Semi-Auto Hematology Analyzer' },
+  { id: 'CX800', name: 'CX800', fullName: 'Auto Chemistry Analyzer' }
 ]
 
-// BC-410 specific content
+// CX400 specific content
 const bc410Content = {
   modelNumber: 'AS-800',
   modelName: 'Auto Chemistry Analyzer',
@@ -516,7 +516,7 @@ TimelineContent.displayName = 'TimelineContent'
 
 export default function ProductsPage() {
   const [activeSection, setActiveSection] = useState('clinical-diagnostics')
-  const [selectedModel, setSelectedModel] = useState('BC-410')
+  const [selectedModel, setSelectedModel] = useState('CX400')
 
   const currentContent = productsContent[activeSection as keyof typeof productsContent]
 
@@ -570,8 +570,8 @@ export default function ProductsPage() {
         </section>
       )}
       
-      {/* BC-410 Product Detail Section */}
-      {activeSection === 'clinical-diagnostics' && selectedModel === 'BC-410' && (
+      {/* CX400 Product Detail Section */}
+      {activeSection === 'clinical-diagnostics' && selectedModel === 'CX400' && (
         <section className="py-16 bg-gradient-to-br from-blue-50 to-white">
           <div className="container mx-auto px-6">
             <motion.div
@@ -653,8 +653,8 @@ export default function ProductsPage() {
         </section>
       )}
 
-      {/* BC-410 Key Features Section with Image */}
-      {activeSection === 'clinical-diagnostics' && selectedModel === 'BC-410' && (
+      {/* CX400 Key Features Section with Image */}
+      {activeSection === 'clinical-diagnostics' && selectedModel === 'CX400' && (
         <section className="py-16 bg-white">
           <div className="container mx-auto px-6">
             <motion.div
@@ -711,7 +711,7 @@ export default function ProductsPage() {
                 <div className="relative">
                   <Image
                     src={bc410Content.featuresImage}
-                    alt="BC-410 Key Features"
+                    alt="CX400 Key Features"
                     width={800}
                     height={600}
                     className="w-full h-auto"
@@ -723,8 +723,8 @@ export default function ProductsPage() {
         </section>
       )}
 
-      {/* BC-410 Intelligent Sampling Section */}
-      {activeSection === 'clinical-diagnostics' && selectedModel === 'BC-410' && (
+      {/* CX400 Intelligent Sampling Section */}
+      {activeSection === 'clinical-diagnostics' && selectedModel === 'CX400' && (
         <section className="py-16 bg-gradient-to-br from-gray-50 to-white">
           <div className="container mx-auto px-6">
             <motion.div
@@ -805,8 +805,8 @@ export default function ProductsPage() {
         </section>
       )}
       
-      {/* Main Content Area - Hide when BC-410 is selected */}
-      {!(activeSection === 'clinical-diagnostics' && selectedModel === 'BC-410') && (
+      {/* Main Content Area - Hide when CX400 is selected */}
+      {!(activeSection === 'clinical-diagnostics' && selectedModel === 'CX400') && (
         <section className="py-16 bg-white">
           <div className="container mx-auto px-6">
             {/* Section Header */}

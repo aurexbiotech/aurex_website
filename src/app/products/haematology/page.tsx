@@ -7,75 +7,58 @@ import Link from 'next/link'
 import { ArrowLeft, CheckCircle, Zap, Layers, TestTube, Droplet, FlaskRound, Thermometer, Wind, Lightbulb } from 'lucide-react'
 import { useSearchParams } from 'next/navigation'
 import Footer from '@/components/Footer'
-import { HEMOTX_ENABLED } from '@/lib/productAvailability'
+import { HAEMATOLOGY_ENABLED } from '@/lib/productAvailability'
 
 const HaematologyPageContent = () => {
   const searchParams = useSearchParams()
-  const [selectedModel, setSelectedModel] = useState('default')
+  const [selectedModel, setSelectedModel] = useState('hx3')
 
   // Check for model parameter in URL and set selected model
 
   useEffect(() => {
     const modelParam = searchParams.get('model')
     if (modelParam) {
-      setSelectedModel(modelParam)
+      const legacyModels: Record<string, string> = {"hemotxpro":"hx3","hemotxi5":"hx5","hemotxi":"hx5i"}
+      setSelectedModel(legacyModels[modelParam] ?? modelParam)
     }
   }, [searchParams])
 
   // Product images
-  const hemotxproImages = [
-    '/images/hemotxpro-01.png',
-    '/images/hemotxpro-02.png',
-    '/images/hemotxpro-03.jpg',
-    '/images/hemotxpro-04.jpg',
-  ]
-
-  const hemotxi5Images = [
-    '/images/hemotxi5-01.png',
-    '/images/hemotxi5-02.png',
-    '/images/hemotxi5-03.png',
-  ]
-
-  const hemotxiImages = [
-    '/images/hemotxi-new.png',
-    '/images/hemotxi-new.png',
-  ]
-
   // Banner content for each product
   const bannerContent = {
     'default': {
-      title: 'Hemotx',
+      title: 'HX',
       subtitle: 'The State of Art Hematology Analyzer Product Line',
-      description: 'Offers Wide Variants for Hematology Analysis Needs Advanced Precision in Hematology Diagnostics. We proudly introduce the Hemotx Hematology Analyzer Series — a comprehensive solution designed to empower modern clinical laboratories.',
+      description: 'Offers Wide Variants for Hematology Analysis Needs Advanced Precision in Hematology Diagnostics. We proudly introduce the HX Hematology Analyzer Series — a comprehensive solution designed to empower modern clinical laboratories.',
       features: ['Advanced Precision', 'Multiple Variants', 'Superior Accuracy'],
-      image: hemotxproImages[0]
+      image: '/images/hx3.webp'
     },
-    'hemotxpro': {
-      title: 'Hemotx',
+    'hx3': {
+      title: 'HX3',
       subtitle: 'The State of Art Hematology Analyzer Product Line',
-      description: 'Offers Wide Variants for Hematology Analysis Needs Advanced Precision in Hematology Diagnostics. We proudly introduce the Hemotx Hematology Analyzer Series — a comprehensive solution designed to empower modern clinical laboratories.',
+      description: 'Offers Wide Variants for Hematology Analysis Needs Advanced Precision in Hematology Diagnostics. We proudly introduce the HX Hematology Analyzer Series — a comprehensive solution designed to empower modern clinical laboratories.',
       features: ['Advanced Precision', 'Multiple Variants', 'Superior Accuracy'],
-      image: hemotxproImages[0]
+      image: '/images/hx3.webp'
     },
-    'hemotxi5': {
-      title: 'Hemotx i5',
+    'hx5': {
+      title: 'HX5',
       subtitle: '5-Part Differential Analyzer',
       description: 'Cutting-edge 5-part differential haematology analyzer delivering precise WBC differentiation with advanced flagging technology for confident clinical decisions.',
       features: ['5-Part Differential', 'Advanced Flagging', 'High Precision'],
-      image: hemotxi5Images[0]
+      image: '/images/hx5.webp'
     },
-    'hemotxi': {
-      title: 'Hemotx i',
+    'hx5i': {
+      title: 'HX5i',
       subtitle: 'Intelligent Haematology System',
       description: 'Intelligent haematology analyzer with automated sampling, low reagent consumption, and exceptional performance for routine and critical care testing.',
       features: ['Auto Sampling', 'Low Reagent Use', 'Fast Results'],
-      image: hemotxiImages[0]
+      image: '/images/hx5i.webp'
     }
   }
 
   const currentBanner = bannerContent[selectedModel as keyof typeof bannerContent] || bannerContent['default']
 
-  if (!HEMOTX_ENABLED) {
+  if (!HAEMATOLOGY_ENABLED) {
     return (
       <main className="flex min-h-screen items-center justify-center bg-white px-6 text-center">
         <div>
@@ -145,9 +128,9 @@ const HaematologyPageContent = () => {
       <section className="sticky top-[58px] sm:top-[68px] z-40 shadow-sm bg-[#F6F8FB] border-b border-[#BFBFBF]/40">
         <div className="container mx-auto px-3 sm:px-6 py-3 sm:py-4">
           <nav className="flex overflow-x-auto scrollbar-none justify-start sm:justify-center gap-4 sm:gap-8 text-slate-700 font-medium whitespace-nowrap">
-            <button onClick={() => setSelectedModel('hemotxpro')} className={`transition-colors py-1 ${selectedModel === 'hemotxpro' ? 'text-[#1646AF] border-b-2 border-[#1646AF] font-bold' : 'text-slate-600 hover:text-[#1646AF]'}`}>Hemotx Pro</button>
-            <button onClick={() => setSelectedModel('hemotxi5')} className={`transition-colors py-1 ${selectedModel === 'hemotxi5' ? 'text-[#1646AF] border-b-2 border-[#1646AF] font-bold' : 'text-slate-600 hover:text-[#1646AF]'}`}>Hemotx i5</button>
-            <button onClick={() => setSelectedModel('hemotxi')} className={`transition-colors py-1 ${selectedModel === 'hemotxi' ? 'text-[#1646AF] border-b-2 border-[#1646AF] font-bold' : 'text-slate-600 hover:text-[#1646AF]'}`}>Hemotx i</button>
+            <button onClick={() => setSelectedModel('hx3')} className={`transition-colors py-1 ${selectedModel === 'hx3' ? 'text-[#1646AF] border-b-2 border-[#1646AF] font-bold' : 'text-slate-600 hover:text-[#1646AF]'}`}>HX3</button>
+            <button onClick={() => setSelectedModel('hx5')} className={`transition-colors py-1 ${selectedModel === 'hx5' ? 'text-[#1646AF] border-b-2 border-[#1646AF] font-bold' : 'text-slate-600 hover:text-[#1646AF]'}`}>HX5</button>
+            <button onClick={() => setSelectedModel('hx5i')} className={`transition-colors py-1 ${selectedModel === 'hx5i' ? 'text-[#1646AF] border-b-2 border-[#1646AF] font-bold' : 'text-slate-600 hover:text-[#1646AF]'}`}>HX5i</button>
           </nav>
         </div>
       </section>
@@ -163,14 +146,14 @@ const HaematologyPageContent = () => {
               exit={{ opacity: 0, y: -20 }}
               transition={{ duration: 0.5 }}
             >
-              {selectedModel === 'hemotxpro' && (
+              {selectedModel === 'hx3' && (
                 <div className="space-y-16">
                   {/* Overview Section */}
                   <div className="grid md:grid-cols-2 gap-12 items-center">
                     <div>
-                      <h2 className="text-4xl font-bold text-[#0B1528] mb-6">Hemotx Pro Overview</h2>
+                      <h2 className="text-4xl font-bold text-[#0B1528] mb-6">HX3 Overview</h2>
                       <p className="text-lg text-gray-700 leading-relaxed mb-6">
-                        Introducing Hemotx Pro, a compact and intelligent 3-Part Hematology Analyzer engineered to deliver high-precision CBC testing for clinical laboratories, diagnostic centers, and hospitals. Designed with advanced microfluidic technology and intelligent algorithms, Hemotx Pro ensures fast, accurate, and cost-effective results — every time.
+                        Introducing HX3, a compact and intelligent 3-Part Hematology Analyzer engineered to deliver high-precision CBC testing for clinical laboratories, diagnostic centers, and hospitals. Designed with advanced microfluidic technology and intelligent algorithms, HX3 ensures fast, accurate, and cost-effective results — every time.
                       </p>
                       <div className="space-y-4">
                         <div className="flex items-start gap-3">
@@ -205,8 +188,8 @@ const HaematologyPageContent = () => {
                     </div>
                     <div className="relative">
                       <Image
-                        src={hemotxproImages[0]}
-                        alt="Hemotx Pro Analyzer"
+                        src={'/images/hx3.webp'}
+                        alt="HX3 Analyzer"
                         width={600}
                         height={500}
                         className="rounded-xl shadow-2xl"
@@ -216,7 +199,7 @@ const HaematologyPageContent = () => {
 
                   {/* Technical Specifications - Card Based Layout */}
                   <div>
-                    <h2 className="text-3xl font-bold text-[#0B1528] mb-8 text-center">Hemotx Pro Technical Specifications</h2>
+                    <h2 className="text-3xl font-bold text-[#0B1528] mb-8 text-center">HX3 Technical Specifications</h2>
                     <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                       {/* Throughput */}
                       <motion.div
@@ -397,16 +380,16 @@ const HaematologyPageContent = () => {
                 </div>
               )}
 
-              {selectedModel === 'hemotxi5' && (
+              {selectedModel === 'hx5' && (
                 <div className="space-y-16">
                   {/* Overview Section */}
                   <div className="grid md:grid-cols-2 gap-12 items-center">
                     <div>
-                      <h2 className="text-4xl font-bold text-[#0B1528] mb-2">Hemotx-i5</h2>
+                      <h2 className="text-4xl font-bold text-[#0B1528] mb-2">HX5</h2>
                       <h3 className="text-3xl font-bold text-[#0B1528] mb-6">5-Part Hematology Analyzer</h3>
                       <h3 className="text-2xl font-semibold text-gray-700 mb-4">Precision Redefined for Advanced Diagnostics</h3>
                       <p className="text-lg text-gray-700 leading-relaxed mb-6">
-                        Hemotx is a high-performance 5-part differential hematology analyzer engineered to deliver precise, detailed, and high-throughput Complete Blood Count (CBC) analysis. Designed for advanced diagnostic laboratories, multi-specialty hospitals, and research institutions, Hemotx provides in-depth WBC classification and a broad range of hematological parameters for superior clinical interpretation.
+                        HX is a high-performance 5-part differential hematology analyzer engineered to deliver precise, detailed, and high-throughput Complete Blood Count (CBC) analysis. Designed for advanced diagnostic laboratories, multi-specialty hospitals, and research institutions, HX provides in-depth WBC classification and a broad range of hematological parameters for superior clinical interpretation.
                       </p>
                       <div className="space-y-4">
                         <div className="flex items-start gap-3">
@@ -441,8 +424,8 @@ const HaematologyPageContent = () => {
                     </div>
                     <div className="relative">
                       <Image
-                        src="/images/hemotxi5-main.png"
-                        alt="Hemotx Analyzer"
+                        src="/images/hx5.webp"
+                        alt="HX Analyzer"
                         width={600}
                         height={500}
                         className="rounded-xl shadow-2xl"
@@ -452,9 +435,9 @@ const HaematologyPageContent = () => {
 
                   {/* Technical Specifications */}
                   <div>
-                    <h2 className="text-3xl font-bold text-[#0B1528] mb-8 text-center">Hemotx i5 – Technical Overview</h2>
+                    <h2 className="text-3xl font-bold text-[#0B1528] mb-8 text-center">HX5 – Technical Overview</h2>
                     <p className="text-lg text-gray-700 text-center mb-8 max-w-4xl mx-auto">
-                      The Hemotx is a fully automated, high-precision 5-part differential hematology analyzer, designed to meet the rigorous demands of modern clinical laboratories. It integrates flow cytometry with laser scattering, impedance analysis, and advanced algorithmic intelligence to deliver exceptionally accurate, reproducible, and detailed hematologic assessments.
+                      The HX is a fully automated, high-precision 5-part differential hematology analyzer, designed to meet the rigorous demands of modern clinical laboratories. It integrates flow cytometry with laser scattering, impedance analysis, and advanced algorithmic intelligence to deliver exceptionally accurate, reproducible, and detailed hematologic assessments.
                     </p>
                     <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                       <motion.div
@@ -627,16 +610,16 @@ const HaematologyPageContent = () => {
                 </div>
               )}
 
-              {selectedModel === 'hemotxi' && (
+              {selectedModel === 'hx5i' && (
                 <div className="space-y-16">
                   {/* Overview Section */}
                   <div className="grid md:grid-cols-2 gap-12 items-center">
                     <div>
-                      <h2 className="text-4xl font-bold text-[#0B1528] mb-2">Hemotx-i</h2>
+                      <h2 className="text-4xl font-bold text-[#0B1528] mb-2">HX5i</h2>
                       <h3 className="text-3xl font-bold text-[#0B1528] mb-6">5-Part Hematology Analyzer</h3>
                       <h3 className="text-2xl font-semibold text-gray-700 mb-4">Precision Redefined for Advanced Diagnostics</h3>
                       <p className="text-lg text-gray-700 leading-relaxed mb-6">
-                        Hemotx is a high-performance 5-part differential hematology analyzer engineered to deliver precise, detailed, and high-throughput Complete Blood Count (CBC) analysis. Designed for advanced diagnostic laboratories, multi-specialty hospitals, and research institutions, Hemotx provides in-depth WBC classification and a broad range of hematological parameters for superior clinical interpretation.
+                        HX is a high-performance 5-part differential hematology analyzer engineered to deliver precise, detailed, and high-throughput Complete Blood Count (CBC) analysis. Designed for advanced diagnostic laboratories, multi-specialty hospitals, and research institutions, HX provides in-depth WBC classification and a broad range of hematological parameters for superior clinical interpretation.
                       </p>
                       <div className="space-y-4">
                         <div className="flex items-start gap-3">
@@ -671,8 +654,8 @@ const HaematologyPageContent = () => {
                     </div>
                     <div className="relative">
                       <Image
-                        src="/images/hemotxi-new.png"
-                        alt="Hemotx Analyzer"
+                        src="/images/hx5i.webp"
+                        alt="HX Analyzer"
                         width={1000}
                         height={900}
                         className="rounded-xl shadow-2xl"
@@ -682,9 +665,9 @@ const HaematologyPageContent = () => {
 
                   {/* Technical Specifications */}
                   <div>
-                    <h2 className="text-3xl font-bold text-[#0B1528] mb-8 text-center">Hemotx i – Technical Overview</h2>
+                    <h2 className="text-3xl font-bold text-[#0B1528] mb-8 text-center">HX5i – Technical Overview</h2>
                     <p className="text-lg text-gray-700 text-center mb-8 max-w-4xl mx-auto">
-                      The Hemotx is a fully automated, high-precision 5-part differential hematology analyzer, designed to meet the rigorous demands of modern clinical laboratories. It integrates flow cytometry with laser scattering, impedance analysis, and advanced algorithmic intelligence to deliver exceptionally accurate, reproducible, and detailed hematologic assessments.
+                      The HX is a fully automated, high-precision 5-part differential hematology analyzer, designed to meet the rigorous demands of modern clinical laboratories. It integrates flow cytometry with laser scattering, impedance analysis, and advanced algorithmic intelligence to deliver exceptionally accurate, reproducible, and detailed hematologic assessments.
                     </p>
                     <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                       <motion.div

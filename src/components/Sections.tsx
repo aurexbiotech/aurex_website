@@ -25,12 +25,12 @@ export const HeroSection: React.FC = () => {
       id: 'innovation',
       branding: 'BIOTRA',
       eyebrow: 'Diagnostic Automation',
-      title: ['BC-310'],
+      title: ['CX300'],
       titleColors: ['text-white'],
       description: 'Revolutionizing healthcare through cutting-edge biotechnology solutions that deliver precision, efficiency, and breakthrough results.',
-      image: '/images/biotra-device.png',
-      imageAlt: 'Biotra BC 310 - Advanced Diagnostic System',
-      link: '/products/biochemistry?model=bc-310'
+      image: '/images/cx300.webp',
+      imageAlt: 'Biotra CX300 - Advanced Diagnostic System',
+      link: '/products/biochemistry?model=cx300'
     },
     {
       id: 'precision',
@@ -47,12 +47,12 @@ export const HeroSection: React.FC = () => {
       id: 'future',
       branding: 'BIOTRA',
       eyebrow: 'Diagnostic Automation',
-      title: ['BC-410'],
+      title: ['CX400'],
       titleColors: ['text-white'],
       description: 'Leading the transformation of medical diagnostics with innovative technologies, industry-leading expertise, and unwavering commitment to quality.',
-      image: '/images/bc120-plus.png',
-      imageAlt: 'BC410 - Future Technology',
-      link: '/products/biochemistry?model=bc-410'
+      image: '/images/cx400.webp',
+      imageAlt: 'CX400 - Future Technology',
+      link: '/products/biochemistry?model=cx400'
     },
     {
       id: 'smarlumi',

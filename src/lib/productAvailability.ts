@@ -1,1 +1,1 @@
-export const HEMOTX_ENABLED = false
+export const HAEMATOLOGY_ENABLED = true

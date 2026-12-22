@@ -1,4 +1,5 @@
 import nodemailer from 'nodemailer'
+import {signInEmail} from './template'
 
 export const runtime = 'nodejs'
 
@@ -24,8 +25,7 @@ export async function POST(request: Request) {
     })
     const info=await transport.sendMail({
       from:process.env.EMAIL_FROM||'Aurex HRM <'+process.env.SMTP_USER+'>',
-      to:email,subject:'Aurex HRM sign-in code',
-      text:'Your Aurex HRM verification code is '+code+'. It expires in 5 minutes. Enter it only at https://hrm.aurexbiotech.in/. Never share it. If you did not request this, contact your administrator.'
+      to:email,...signInEmail(code)
     })
     return new Response(null,{status:info.accepted.length?204:502})
   }catch{return new Response(null,{status:502})}

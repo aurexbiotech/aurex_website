@@ -7,7 +7,6 @@ import {
   Users, 
   Building2, 
   Lock, 
-  Mail, 
   ArrowLeft, 
   Eye, 
   EyeOff, 
@@ -38,13 +37,7 @@ export default function LoginPage() {
   const [isLoading, setIsLoading] = useState(false)
   const [isAuthenticated, setIsAuthenticated] = useState(false)
   
-  // HRM Form State
-  const [hrmForm, setHrmForm] = useState({
-    employeeId: '',
-    department: 'Clinical Diagnostics Engineering',
-    password: '',
-    remember: true
-  })
+  const hrmUrl = 'https://hrm.aurexbiotech.in/'
 
   // CRM Form State
   const [crmForm, setCrmForm] = useState({
@@ -73,15 +66,6 @@ export default function LoginPage() {
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
 
   // Demo Autofill Helpers
-  const fillHrmDemo = () => {
-    setHrmForm({
-      employeeId: 'EMP-4081 (Dr. Rajesh Kumar)',
-      department: 'Clinical Diagnostics Engineering',
-      password: '••••••••••••',
-      remember: true
-    })
-    setErrorMessage(null)
-  }
 
   const fillCrmDemo = () => {
     setCrmForm({
@@ -118,16 +102,12 @@ export default function LoginPage() {
     e.preventDefault()
     setErrorMessage(null)
 
-    const currentId = activePortal === 'hrm' 
-      ? hrmForm.employeeId 
-      : activePortal === 'crm' 
+    const currentId = activePortal === 'crm'
         ? crmForm.clientId 
         : activePortal === 'projects'
           ? projectsForm.projectId
           : investorsForm.investorId
-    const currentPass = activePortal === 'hrm' 
-      ? hrmForm.password 
-      : activePortal === 'crm' 
+    const currentPass = activePortal === 'crm'
         ? crmForm.password 
         : activePortal === 'projects'
           ? projectsForm.password
@@ -135,9 +115,7 @@ export default function LoginPage() {
 
     if (!currentId.trim() || !currentPass.trim()) {
       setErrorMessage(
-        activePortal === 'hrm' 
-          ? 'Please enter your Employee ID or Corporate Email and Password.' 
-          : activePortal === 'crm'
+        activePortal === 'crm'
             ? 'Please enter your Partner Client ID or Email and Password.'
             : activePortal === 'projects'
               ? 'Please enter your Project ID or Engineer Code and Password.'
@@ -155,12 +133,7 @@ export default function LoginPage() {
 
   const handleSignOut = () => {
     setIsAuthenticated(false)
-    setHrmForm({
-      employeeId: '',
-      department: 'Clinical Diagnostics Engineering',
-      password: '',
-      remember: true
-    })
+
     setCrmForm({
       clientId: '',
       accountType: 'Hospital / Clinical Diagnostic Center',
@@ -229,13 +202,7 @@ export default function LoginPage() {
 
             {/* Portal Tab Switcher (HRM vs CRM vs Projects vs Investors Management) */}
             <div className="mt-6 grid grid-cols-2 lg:grid-cols-4 p-1 sm:p-1.5 bg-white rounded-2xl border border-[#BFBFBF]/40 shadow-xs max-w-4xl w-full gap-1 sm:gap-1.5">
-              <button
-                type="button"
-                onClick={() => {
-                  setActivePortal('hrm')
-                  setIsAuthenticated(false)
-                  setErrorMessage(null)
-                }}
+              <a href={hrmUrl}
                 className={`flex items-center justify-center gap-2 py-3 px-3 rounded-xl font-bold text-xs sm:text-sm transition-all duration-200 cursor-pointer ${
                   activePortal === 'hrm'
                     ? 'bg-[#133C99] text-white shadow-sm'
@@ -249,7 +216,7 @@ export default function LoginPage() {
                     Staff & Payroll
                   </div>
                 </div>
-              </button>
+              </a>
 
               <button
                 type="button"
@@ -341,9 +308,7 @@ export default function LoginPage() {
               <p className="text-sm text-[#64748B] mb-6 leading-relaxed">
                 Welcome back. You are authenticated under{' '}
                 <strong className="text-[#111827]">
-                  {activePortal === 'hrm' 
-                    ? hrmForm.employeeId 
-                    : activePortal === 'crm' 
+                  {activePortal === 'crm'
                       ? crmForm.clientId 
                       : activePortal === 'projects'
                         ? projectsForm.projectId
@@ -395,120 +360,11 @@ export default function LoginPage() {
                           HRM Portal Sign In
                         </h2>
                       </div>
-                      <button
-                        type="button"
-                        onClick={fillHrmDemo}
-                        className="text-xs font-semibold text-[#1646AF] hover:underline cursor-pointer bg-[#1646AF]/10 px-2.5 py-1.5 rounded-md"
-                      >
-                        Auto-fill Demo
-                      </button>
                     </div>
-
-                    {errorMessage && (
-                      <div className="mb-5 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-xs font-medium text-rose-700">
-                        {errorMessage}
-                      </div>
-                    )}
-
-                    <form onSubmit={handleLogin} className="space-y-4">
-                      {/* Department / Division */}
-                      <div>
-                        <label className="block text-xs font-bold text-[#111827] mb-1.5">
-                          Department / Division
-                        </label>
-                        <select
-                          value={hrmForm.department}
-                          onChange={(e) => setHrmForm({ ...hrmForm, department: e.target.value })}
-                          className="w-full px-4 py-3 bg-[#F6F8FB] rounded-xl border border-[#BFBFBF]/50 text-sm text-[#111827] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1646AF]/20 focus:border-[#1646AF] cursor-pointer"
-                        >
-                          <option>Clinical Diagnostics Engineering</option>
-                          <option>Immunoassay & Biochemistry R&D</option>
-                          <option>Quality Assurance & Regulatory Affairs</option>
-                          <option>Field Application & Instrument Service</option>
-                          <option>Supply Chain & Cold-Chain Logistics</option>
-                          <option>Human Resources & Administration</option>
-                        </select>
-                      </div>
-
-                      {/* Employee ID / Email */}
-                      <div>
-                        <label className="block text-xs font-bold text-[#111827] mb-1.5">
-                          Employee ID or Corporate Email
-                        </label>
-                        <div className="relative">
-                          <input
-                            type="text"
-                            value={hrmForm.employeeId}
-                            onChange={(e) => setHrmForm({ ...hrmForm, employeeId: e.target.value })}
-                            placeholder="e.g. EMP-4081 or user@aurexbiotech.in"
-                            className="w-full pl-10 pr-4 py-3 bg-[#F6F8FB] rounded-xl border border-[#BFBFBF]/50 text-sm text-[#111827] placeholder:text-[#64748B]/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1646AF]/20 focus:border-[#1646AF]"
-                          />
-                          <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#64748B]" size={16} />
-                        </div>
-                      </div>
-
-                      {/* Password */}
-                      <div>
-                        <div className="flex items-center justify-between mb-1.5">
-                          <label className="block text-xs font-bold text-[#111827]">
-                            Password
-                          </label>
-                          <a href="#" onClick={(e) => { e.preventDefault(); alert('Please contact HR IT Desk (+91 8072 805 158) to reset your employee password.') }} className="text-xs font-medium text-[#1646AF] hover:underline">
-                            Forgot Password?
-                          </a>
-                        </div>
-                        <div className="relative">
-                          <input
-                            type={showPassword ? 'text' : 'password'}
-                            value={hrmForm.password}
-                            onChange={(e) => setHrmForm({ ...hrmForm, password: e.target.value })}
-                            placeholder="Enter your security password"
-                            className="w-full pl-10 pr-10 py-3 bg-[#F6F8FB] rounded-xl border border-[#BFBFBF]/50 text-sm text-[#111827] placeholder:text-[#64748B]/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1646AF]/20 focus:border-[#1646AF]"
-                          />
-                          <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#64748B]" size={16} />
-                          <button
-                            type="button"
-                            onClick={() => setShowPassword(!showPassword)}
-                            className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#64748B] hover:text-[#111827] cursor-pointer"
-                          >
-                            {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
-                          </button>
-                        </div>
-                      </div>
-
-                      {/* Remember Checkbox */}
-                      <div className="flex items-center gap-2 pt-1">
-                        <input
-                          id="hrm-remember"
-                          type="checkbox"
-                          checked={hrmForm.remember}
-                          onChange={(e) => setHrmForm({ ...hrmForm, remember: e.target.checked })}
-                          className="w-4 h-4 text-[#133C99] rounded border-gray-300 focus:ring-[#1646AF]"
-                        />
-                        <label htmlFor="hrm-remember" className="text-xs text-[#64748B] cursor-pointer">
-                          Keep me signed in on this authorized company workstation
-                        </label>
-                      </div>
-
-                      {/* Sign In Button */}
-                      <button
-                        type="submit"
-                        disabled={isLoading}
-                        className="w-full py-3.5 px-6 rounded-xl bg-[#133C99] hover:bg-[#1646AF] text-white font-bold text-sm shadow-md hover:shadow-lg transition-all duration-200 cursor-pointer flex items-center justify-center gap-2 disabled:opacity-60"
-                      >
-                        {isLoading ? (
-                          <>
-                            <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                            <span>Authenticating HRM Session...</span>
-                          </>
-                        ) : (
-                          <>
-                            <LogIn size={16} />
-                            <span>Sign In to HRM Portal</span>
-                          </>
-                        )}
-                      </button>
-                    </form>
+                    <p className="mb-6 text-sm leading-6 text-[#64748B]">Continue to Aurex HRM to sign in with your employee ID or email and password.</p>
+                    <a href={hrmUrl} className="flex items-center justify-center gap-2 rounded-xl bg-[#133C99] px-5 py-4 text-sm font-bold text-white hover:bg-[#1646AF]">
+                      <LogIn size={16} /> Sign In to HRM Portal
+                    </a>
                   </div>
 
                   {/* Right Column: HRM Features & Notice Panel */}
@@ -1162,3 +1018,4 @@ export default function LoginPage() {
     </div>
   )
 }
+

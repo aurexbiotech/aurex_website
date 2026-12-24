@@ -18,6 +18,7 @@ import {
 const solutionsList = [
   {
     id: 'endocrine',
+    href: '/products/fc-2100',
     title: 'Endocrine Hormone Solutions',
     icon: Activity,
     description: 'Comprehensive automated hormone profiling for thyroid, reproductive, and metabolic diagnostics utilizing high-sensitivity chemiluminescent technology.',
@@ -53,6 +54,7 @@ const solutionsList = [
   },
   {
     id: 'turnkey-labs',
+    href: '/capabilities#turnkey-projects',
     title: 'Turnkey Laboratory Engineering',
     icon: Building2,
     description: 'End-to-end turnkey facility planning, regulatory compliance support (ISO/NABL), instrument commissioning, and workflow optimization.',
@@ -107,7 +109,7 @@ export default function SolutionsPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.4, delay: index * 0.1 }}
-                  className="bg-white rounded-2xl p-8 border border-[#BFBFBF]/40 shadow-xs hover:shadow-md transition-all duration-300 flex flex-col justify-between"
+                  className="relative bg-white rounded-2xl p-8 border border-[#BFBFBF]/40 shadow-xs hover:shadow-md transition-all duration-300 flex flex-col justify-between"
                 >
                   <div>
                     <div className="w-12 h-12 rounded-xl bg-[#F6F8FB] border border-[#BFBFBF]/40 flex items-center justify-center text-[#1646AF] mb-6">
@@ -130,8 +132,9 @@ export default function SolutionsPage() {
                   </div>
 
                   <Link
-                    href={`/products?solution=${item.id}`}
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-[#1646AF] hover:text-[#133C99] transition-colors group"
+                    aria-label={item.title}
+                    href={item.href ?? `/products?solution=${item.id}`}
+                    className={`${item.href ? 'after:absolute after:inset-0 after:rounded-2xl' : ''} inline-flex items-center gap-2 text-sm font-semibold text-[#1646AF] hover:text-[#133C99] transition-colors group`}
                   >
                     <span>View Related Systems</span>
                     <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />

@@ -118,7 +118,7 @@ const productSlides = [
     icon: HeartPulse,
     description: 'Rapid point-of-care testing systems providing critical diagnostic information for immediate clinical decision-making',
     image: '/images/critical-care.jpg',
-    background: '/images/bc410-features.png',
+    background: '/images/catalog/cx400-open.webp',
     color: 'from-[#1646AF] to-[#0E2A6C]'
   },
   {

@@ -189,7 +189,7 @@ const HeroSection = () => {
                 className="font-aboreto tracking-wide"
                 style={{ fontFamily: 'var(--font-aboreto), cursive', color: '#333333', fontSize: '14px' }}
               >
-                BC-15
+                CX-100
               </span>
             </motion.div>
 

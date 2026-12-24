@@ -146,7 +146,7 @@ const Navbar: React.FC = () => {
             {/* LEFT: AUREX Brand Logo & Menu Button */}
             <div className="flex items-center gap-4 sm:gap-6">
               <Link 
-                href="/biotra" 
+                href="/home"
                 className="flex flex-col items-start group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1646AF] rounded-md"
                 aria-label="AUREX Biotech Automation Home"
               >

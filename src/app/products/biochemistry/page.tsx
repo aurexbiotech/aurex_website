@@ -16,16 +16,12 @@ const BiochemistryPageContent = () => {
   useEffect(() => {
     const modelParam = searchParams.get('model')
     if (modelParam) {
-      const legacyModels: Record<string, string> = {"bc-310":"cx300","bc-410":"cx400","bc-610":"cx600","bc-810":"cx800","sa-10":"cx10","electrosis":"aion"}
+      const legacyModels: Record<string, string> = {"bc-15":"cx100","cx-100":"cx100","bc-310":"cx300","bc-410":"cx400","bc-610":"cx600","bc-810":"cx800","sa-10":"cx10","electrosis":"aion"}
       setSelectedModel(legacyModels[modelParam] ?? modelParam)
     }
   }, [searchParams])
 
-  const productImages = [
-    '/images/bc120-plus.png',
-    '/images/bc120-plus.png',
-    '/images/bc120-plus.png',
-  ]
+
   
   const cx300Images = [
     '/images/catalog/cx300.webp',
@@ -52,14 +48,7 @@ const BiochemistryPageContent = () => {
     '/images/catalog/cx10-front.webp',
   ]
 
-  const bc15Images = [
-    '/images/bc15-image-01.png',
-    '/images/bc15-image-02.png',
-    '/images/bc15-image-03.jpg',
-    '/images/bc15-image-04.jpg',
-    '/images/bc15-image-05.jpg',
-    '/images/bc15-image-06.gif',
-  ]
+  const cx100Image = '/images/catalog/cx100.webp'
 
   const aionImages = [
     '/images/catalog/aion-angle.webp',
@@ -70,12 +59,12 @@ const BiochemistryPageContent = () => {
 
   // Banner content for each product
   const bannerContent = {
-    'bc-15': {
-      title: 'BC-15',
+    'cx100': {
+      title: 'CX-100',
       subtitle: '150 T/H Biochemistry Analyzer',
       description: 'Intelligent, compact, and reliable biochemistry analyzer with advanced ISE technology for comprehensive metabolic testing.',
       features: ['Biochemistry', 'ISE Module', 'Smart Sampling'],
-      image: bc15Images[0]
+      image: cx100Image
     },
     'cx300': {
       title: 'CX300',
@@ -98,13 +87,7 @@ const BiochemistryPageContent = () => {
       features: ['High Throughput', 'ISE Module', 'Advanced QC'],
       image: cx600Images[0]
     },
-    'cx100': {
-      title: 'CX100',
-      subtitle: 'Biochemistry Analyzer',
-      description: 'Contact AUREX for CX100 specifications, availability and demonstrations.',
-      features: ['Clinical Chemistry'],
-      image: '/images/catalog/cx100.webp'
-    },
+
     'cx1200': {
       title: 'CX1200',
       subtitle: 'Biochemistry Analyzer',
@@ -124,7 +107,7 @@ const BiochemistryPageContent = () => {
       subtitle: 'Point-of-Care Analyzer',
       description: 'Compact and portable biochemistry analyzer designed for point-of-care testing with rapid results and ease of use.',
       features: ['Portable', 'Rapid Results', 'User Friendly'],
-      image: productImages[0]
+      image: '/images/diagnostic_lab.png'
     },
     'cx10': {
       title: 'CX10',
@@ -139,7 +122,6 @@ const BiochemistryPageContent = () => {
       description: 'Advanced electrolyte analyzer utilizing ISE technology for precise measurement of critical electrolytes in clinical samples.',
       features: ['ISE Technology', '8 Parameters', 'Fast Results'],
       image: '/images/catalog/aion-large.webp',
-      imageSize: 'large'
     }
   }
 
@@ -148,10 +130,10 @@ const BiochemistryPageContent = () => {
   return (
     <div className="min-h-screen bg-white">
       {/* Hero Banner - Changes for each product */}
-      <section className="relative bg-gradient-to-r from-[#133C99] to-[#1646AF] text-white py-20">
+      <section className="relative bg-gradient-to-r from-[#133C99] to-[#1646AF] text-white pt-32 pb-10 lg:pb-14">
         {/* Back Arrow Button */}
-        <Link href="/products" className="absolute top-6 left-1/2 transform -translate-x-1/2 z-50 text-white hover:text-gray-200 transition-colors">
-          <ArrowLeft size={32} />
+        <Link href="/products" className="absolute top-[82px] lg:top-[90px] left-6 z-10 text-white hover:text-gray-200 transition-colors">
+          <ArrowLeft size={24} aria-label="Back to products" />
         </Link>
         
         <div className="container mx-auto px-6">
@@ -162,7 +144,7 @@ const BiochemistryPageContent = () => {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
               transition={{ duration: 0.5 }}
-              className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center"
+              className="grid grid-cols-1 lg:grid-cols-2 gap-5 lg:gap-12 items-center"
             >
               {/* Left - Product Info */}
               <div>
@@ -173,7 +155,7 @@ const BiochemistryPageContent = () => {
                 </p>
                 
                 {/* Feature Pills */}
-                <div className="flex flex-wrap gap-3 mb-8">
+                <div className="flex flex-wrap gap-3 lg:mb-8">
                   {currentBanner.features.map((feature, index) => (
                     <span key={index} className="px-4 py-2 bg-blue-600 rounded-full text-sm font-semibold">
                       {feature}
@@ -183,13 +165,13 @@ const BiochemistryPageContent = () => {
               </div>
 
               {/* Right - Product Image */}
-              <div className={`relative flex items-center justify-center ${selectedModel === 'aion' ? 'h-[300px] sm:h-[480px] lg:h-[650px]' : 'h-[240px] sm:h-[380px] lg:h-[500px]'}`}>
+              <div className={`relative flex items-center justify-center ${selectedModel === 'aion' ? 'h-[165px] sm:h-[220px] lg:h-[265px]' : 'h-[200px] sm:h-[285px] lg:h-[350px]'}`}>
                 <Image
                   src={currentBanner.image}
-                  alt={`${currentBanner.title} Analyzer`}
-                  width={selectedModel === 'aion' ? 1000 : 600}
-                  height={selectedModel === 'aion' ? 1000 : 600}
-                  className={`w-auto h-auto object-contain ${selectedModel === 'aion' ? 'max-h-[300px] sm:max-h-[480px] lg:max-h-[650px] scale-105' : 'max-h-[240px] sm:max-h-[380px] lg:max-h-[500px]'}`}
+                  alt={selectedModel === 'bc-20' ? 'Clinical laboratory' : currentBanner.title}
+                  width={600}
+                  height={600}
+                  className="max-w-full max-h-full w-auto h-auto object-contain"
                   priority
                 />
               </div>
@@ -202,12 +184,12 @@ const BiochemistryPageContent = () => {
       <section className="bg-gradient-to-r from-blue-600 to-cyan-600 sticky top-[58px] sm:top-[68px] z-40 shadow-lg">
         <div className="container mx-auto px-3 sm:px-6 py-3 sm:py-4">
           <nav className="flex overflow-x-auto justify-start lg:justify-center gap-4 sm:gap-8 text-white font-medium whitespace-nowrap">
-            <button onClick={() => setSelectedModel('bc-15')} className={`hover:text-blue-200 transition-colors ${selectedModel === 'bc-15' ? 'border-b-2 border-white' : ''}`}>BC-15</button>
+            <button onClick={() => setSelectedModel('cx100')} className={`hover:text-blue-200 transition-colors ${selectedModel === 'cx100' ? 'border-b-2 border-white' : ''}`}>CX-100</button>
             <button onClick={() => setSelectedModel('cx300')} className={`hover:text-blue-200 transition-colors ${selectedModel === 'cx300' ? 'border-b-2 border-white' : ''}`}>CX300</button>
             <button onClick={() => setSelectedModel('cx400')} className={`hover:text-blue-200 transition-colors ${selectedModel === 'cx400' ? 'border-b-2 border-white' : ''}`}>CX400</button>
             <button onClick={() => setSelectedModel('cx600')} className={`hover:text-blue-200 transition-colors ${selectedModel === 'cx600' ? 'border-b-2 border-white' : ''}`}>CX600</button>
             <button onClick={() => setSelectedModel('cx800')} className={`hover:text-blue-200 transition-colors ${selectedModel === 'cx800' ? 'border-b-2 border-white' : ''}`}>CX800</button>
-            <button onClick={() => setSelectedModel('cx100')} className={`hover:text-blue-200 transition-colors ${selectedModel === 'cx100' ? 'border-b-2 border-white' : ''}`}>CX100</button>
+
             <button onClick={() => setSelectedModel('cx1200')} className={`hover:text-blue-200 transition-colors ${selectedModel === 'cx1200' ? 'border-b-2 border-white' : ''}`}>CX1200</button>
             <button onClick={() => setSelectedModel('bc-20')} className={`hover:text-blue-200 transition-colors ${selectedModel === 'bc-20' ? 'border-b-2 border-white' : ''}`}>BC-20</button>
             <button onClick={() => setSelectedModel('cx10')} className={`hover:text-blue-200 transition-colors ${selectedModel === 'cx10' ? 'border-b-2 border-white' : ''}`}>CX10</button>
@@ -222,7 +204,7 @@ const BiochemistryPageContent = () => {
           {/* Hero Section with Image and Title */}
           <section className="bg-gradient-to-r from-blue-50 to-cyan-50 py-16">
             <div className="container mx-auto px-6">
-              <div className="grid md:grid-cols-2 gap-12 items-center">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                 {/* Left - Title and Description */}
                 <motion.div
                   initial={{ opacity: 0, x: -30 }}
@@ -252,7 +234,7 @@ const BiochemistryPageContent = () => {
                     alt="CX300 Auto Chemistry Analyzer"
                     width={400}
                     height={300}
-                    className="w-full h-auto rounded-lg shadow-lg max-h-[350px] object-contain"
+                    className="mx-auto w-auto h-auto max-w-full max-h-[240px] sm:max-h-[320px] object-contain"
                   />
                 </motion.div>
               </div>
@@ -262,7 +244,7 @@ const BiochemistryPageContent = () => {
           {/* Features Section with Second Image */}
           <section className="py-16 bg-white">
             <div className="container mx-auto px-6">
-              <div className="grid md:grid-cols-2 gap-12 items-center">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                 {/* Left - Features */}
                 <motion.div
                   initial={{ opacity: 0, x: -30 }}
@@ -341,7 +323,7 @@ const BiochemistryPageContent = () => {
                     alt="CX300 Features Detail"
                     width={400}
                     height={300}
-                    className="w-full h-auto rounded-lg shadow-xl max-h-[350px] object-contain"
+                    className="mx-auto w-auto h-auto max-w-full max-h-[240px] sm:max-h-[320px] object-contain"
                   />
                 </motion.div>
               </div>
@@ -366,7 +348,7 @@ const BiochemistryPageContent = () => {
           {/* Intelligent Sampling Section - Image Right */}
           <section className="py-16 bg-white">
             <div className="container mx-auto px-6">
-              <div className="grid md:grid-cols-2 gap-12 items-center">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                 {/* Left - Content */}
                 <motion.div
                   initial={{ opacity: 0, x: -30 }}
@@ -411,7 +393,7 @@ const BiochemistryPageContent = () => {
           {/* Accurate Temperature Control Section - Image Left (Zigzag) */}
           <section className="py-16 bg-gradient-to-br from-gray-50 to-blue-50">
             <div className="container mx-auto px-6">
-              <div className="grid md:grid-cols-2 gap-12 items-center">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                 {/* Left - Image */}
                 <motion.div
                   initial={{ opacity: 0, x: -30 }}
@@ -456,7 +438,7 @@ const BiochemistryPageContent = () => {
           {/* Waterfall Flushing & Water Shortage Section - Image Right (Zigzag) */}
           <section className="py-16 bg-white">
             <div className="container mx-auto px-6">
-              <div className="grid md:grid-cols-2 gap-12 items-center">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                 {/* Left - Content */}
                 <motion.div
                   initial={{ opacity: 0, x: -30 }}
@@ -515,7 +497,7 @@ const BiochemistryPageContent = () => {
           {/* Advanced Operation System Section with GIF - Image Right */}
           <section className="py-16 bg-gradient-to-br from-gray-50 to-blue-50">
             <div className="container mx-auto px-6">
-              <div className="grid md:grid-cols-2 gap-12 items-center">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                 {/* Left - Advanced Operation System Content */}
                 <motion.div
                   initial={{ opacity: 0, x: -30 }}
@@ -592,11 +574,11 @@ const BiochemistryPageContent = () => {
                 transition={{ duration: 0.6 }}
                 className="max-w-5xl mx-auto"
               >
-                <h3 className="text-4xl font-bold text-gray-900 mb-12 text-center">
-                  Biotra310 Technical Specifications
+                <h3 className="text-2xl sm:text-4xl font-bold text-gray-900 mb-12 text-center">
+                  CX300 Technical Specifications
                 </h3>
                 
-                <div className="grid md:grid-cols-2 gap-8">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                   {/* Test Speed */}
                   <div className="bg-gradient-to-br from-blue-50 to-cyan-50 p-6 rounded-xl shadow-md">
                     <h4 className="text-xl font-bold text-blue-900 mb-3 flex items-center">
@@ -769,7 +751,7 @@ const BiochemistryPageContent = () => {
           {/* Hero Section with Image and Title */}
           <section className="bg-gradient-to-r from-blue-50 to-cyan-50 py-16">
             <div className="container mx-auto px-6">
-              <div className="grid md:grid-cols-2 gap-12 items-center">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                 {/* Left - Title and Description */}
                 <motion.div
                   initial={{ opacity: 0, x: -30 }}
@@ -799,7 +781,7 @@ const BiochemistryPageContent = () => {
                     alt="CX400 Auto Chemistry Analyzer"
                     width={400}
                     height={300}
-                    className="w-full h-auto rounded-lg shadow-lg max-h-[350px] object-contain"
+                    className="mx-auto w-auto h-auto max-w-full max-h-[240px] sm:max-h-[320px] object-contain"
                   />
                 </motion.div>
               </div>
@@ -809,7 +791,7 @@ const BiochemistryPageContent = () => {
           {/* Features Section with Second Image */}
           <section className="py-16 bg-white">
             <div className="container mx-auto px-6">
-              <div className="grid md:grid-cols-2 gap-12 items-start">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
                 {/* Left - Four Features */}
                 <motion.div
                   initial={{ opacity: 0, x: -30 }}
@@ -890,7 +872,7 @@ const BiochemistryPageContent = () => {
                     alt="CX400 Features Detail"
                     width={400}
                     height={300}
-                    className="w-full h-auto rounded-lg shadow-xl max-h-[350px] object-contain"
+                    className="mx-auto w-auto h-auto max-w-full max-h-[240px] sm:max-h-[320px] object-contain"
                   />
                 </motion.div>
               </div>
@@ -915,7 +897,7 @@ const BiochemistryPageContent = () => {
           {/* Intelligent Sampling Section - Image Right (Zigzag) */}
           <section className="py-16 bg-gradient-to-br from-gray-50 to-blue-50">
             <div className="container mx-auto px-6">
-              <div className="grid md:grid-cols-2 gap-12 items-center">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                 {/* Left - Content */}
                 <motion.div
                   initial={{ opacity: 0, x: -30 }}
@@ -960,7 +942,7 @@ const BiochemistryPageContent = () => {
           {/* Accurate Temperature Control Section - Image Left (Zigzag) */}
           <section className="py-16 bg-white">
             <div className="container mx-auto px-6">
-              <div className="grid md:grid-cols-2 gap-12 items-center">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                 {/* Left - Image */}
                 <motion.div
                   initial={{ opacity: 0, x: -30 }}
@@ -1005,7 +987,7 @@ const BiochemistryPageContent = () => {
           {/* Waterfall Flushing & Water Shortage Section - Image Right (Zigzag) */}
           <section className="py-16 bg-gradient-to-br from-gray-50 to-blue-50">
             <div className="container mx-auto px-6">
-              <div className="grid md:grid-cols-2 gap-12 items-center">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                 {/* Left - Content */}
                 <motion.div
                   initial={{ opacity: 0, x: -30 }}
@@ -1066,7 +1048,7 @@ const BiochemistryPageContent = () => {
           {/* Product Demo GIF Section - Left Content, Right GIF */}
           <section className="py-16 bg-white">
             <div className="container mx-auto px-6">
-              <div className="grid md:grid-cols-2 gap-12 items-center">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                 {/* Left - Demo Description */}
                 <motion.div
                   initial={{ opacity: 0, x: -30 }}
@@ -1111,11 +1093,11 @@ const BiochemistryPageContent = () => {
                 transition={{ duration: 0.6 }}
                 className="max-w-5xl mx-auto"
               >
-                <h3 className="text-4xl font-bold text-gray-900 mb-12 text-center">
-                  Biotra 400 Technical Specifications
+                <h3 className="text-2xl sm:text-4xl font-bold text-gray-900 mb-12 text-center">
+                  CX400 Technical Specifications
                 </h3>
                 
-                <div className="grid md:grid-cols-2 gap-8">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                   {/* Test Speed */}
                   <div className="bg-white p-6 rounded-xl shadow-md">
                     <h4 className="text-xl font-bold text-blue-900 mb-3 flex items-center">
@@ -1288,7 +1270,7 @@ const BiochemistryPageContent = () => {
           {/* Hero Section with Image and Title */}
           <section className="bg-gradient-to-r from-blue-50 to-cyan-50 py-16">
             <div className="container mx-auto px-6">
-              <div className="grid md:grid-cols-2 gap-12 items-center">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                 {/* Left - Title and Description */}
                 <motion.div
                   initial={{ opacity: 0, x: -30 }}
@@ -1318,7 +1300,7 @@ const BiochemistryPageContent = () => {
                     alt="CX600 Fully Automated Chemistry Analyzer"
                     width={400}
                     height={300}
-                    className="w-full h-auto rounded-lg shadow-lg max-h-[350px] object-contain"
+                    className="mx-auto w-auto h-auto max-w-full max-h-[240px] sm:max-h-[320px] object-contain"
                   />
                 </motion.div>
               </div>
@@ -1328,7 +1310,7 @@ const BiochemistryPageContent = () => {
           {/* Features Section with Second Image */}
           <section className="py-16 bg-white">
             <div className="container mx-auto px-6">
-              <div className="grid md:grid-cols-2 gap-12 items-center">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                 {/* Left - Features */}
                 <motion.div
                   initial={{ opacity: 0, x: -30 }}
@@ -1407,7 +1389,7 @@ const BiochemistryPageContent = () => {
                     alt="CX600 Features Detail"
                     width={400}
                     height={300}
-                    className="w-full h-auto rounded-lg shadow-xl max-h-[350px] object-contain"
+                    className="mx-auto w-auto h-auto max-w-full max-h-[240px] sm:max-h-[320px] object-contain"
                   />
                 </motion.div>
               </div>
@@ -1432,7 +1414,7 @@ const BiochemistryPageContent = () => {
           {/* Intelligent Sampling Section - Image Right */}
           <section className="py-16 bg-white">
             <div className="container mx-auto px-6">
-              <div className="grid md:grid-cols-2 gap-12 items-center">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                 {/* Left - Content */}
                 <motion.div
                   initial={{ opacity: 0, x: -30 }}
@@ -1477,7 +1459,7 @@ const BiochemistryPageContent = () => {
           {/* Accurate Temperature Control Section - Image Left (Zigzag) */}
           <section className="py-16 bg-gradient-to-br from-gray-50 to-blue-50">
             <div className="container mx-auto px-6">
-              <div className="grid md:grid-cols-2 gap-12 items-center">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                 {/* Left - Image */}
                 <motion.div
                   initial={{ opacity: 0, x: -30 }}
@@ -1522,7 +1504,7 @@ const BiochemistryPageContent = () => {
           {/* Waterfall Flushing & Water Shortage Section - Image Right (Zigzag) */}
           <section className="py-16 bg-white">
             <div className="container mx-auto px-6">
-              <div className="grid md:grid-cols-2 gap-12 items-center">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                 {/* Left - Content */}
                 <motion.div
                   initial={{ opacity: 0, x: -30 }}
@@ -1581,7 +1563,7 @@ const BiochemistryPageContent = () => {
           {/* Advanced Operation System Section with GIF - Image Right */}
           <section className="py-16 bg-gradient-to-br from-gray-50 to-blue-50">
             <div className="container mx-auto px-6">
-              <div className="grid md:grid-cols-2 gap-12 items-center">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                 {/* Left - Content - Placeholder for future content */}
                 <motion.div
                   initial={{ opacity: 0, x: -30 }}
@@ -1596,7 +1578,7 @@ const BiochemistryPageContent = () => {
                       </svg>
                     </div>
                     <div>
-                      <h4 className="text-2xl font-bold text-gray-900 mb-4">Biotra 600 in Action</h4>
+                      <h4 className="text-2xl font-bold text-gray-900 mb-4">CX600 in Action</h4>
                       <p className="text-gray-700 leading-relaxed">
                         Experience the precision and efficiency of the CX600 Fully Automated Chemistry Analyzer in real-time operation, delivering accurate results with unmatched reliability.
                       </p>
@@ -1635,11 +1617,11 @@ const BiochemistryPageContent = () => {
                 transition={{ duration: 0.6 }}
                 className="max-w-5xl mx-auto"
               >
-                <h3 className="text-4xl font-bold text-gray-900 mb-12 text-center">
-                  Biotra 600 Technical Specifications
+                <h3 className="text-2xl sm:text-4xl font-bold text-gray-900 mb-12 text-center">
+                  CX600 Technical Specifications
                 </h3>
                 
-                <div className="grid md:grid-cols-2 gap-8">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                   {/* Test Speed */}
                   <div className="bg-gradient-to-br from-blue-50 to-cyan-50 p-6 rounded-xl shadow-md">
                     <h4 className="text-xl font-bold text-blue-900 mb-3 flex items-center">
@@ -1812,7 +1794,7 @@ const BiochemistryPageContent = () => {
           {/* Hero Section with Image and Title */}
           <section className="bg-gradient-to-r from-blue-50 to-cyan-50 py-16">
             <div className="container mx-auto px-6">
-              <div className="grid md:grid-cols-2 gap-12 items-center">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                 {/* Left - Title and Description */}
                 <motion.div
                   initial={{ opacity: 0, x: -30 }}
@@ -1842,7 +1824,7 @@ const BiochemistryPageContent = () => {
                     alt="CX800 Fully Automated Chemistry Analyzer"
                     width={400}
                     height={300}
-                    className="w-full h-auto rounded-lg shadow-lg max-h-[350px] object-contain"
+                    className="mx-auto w-auto h-auto max-w-full max-h-[240px] sm:max-h-[320px] object-contain"
                   />
                 </motion.div>
               </div>
@@ -1852,7 +1834,7 @@ const BiochemistryPageContent = () => {
           {/* Features Section with Second Image */}
           <section className="py-16 bg-white">
             <div className="container mx-auto px-6">
-              <div className="grid md:grid-cols-2 gap-12 items-center">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                 {/* Left - Features */}
                 <motion.div
                   initial={{ opacity: 0, x: -30 }}
@@ -1931,7 +1913,7 @@ const BiochemistryPageContent = () => {
                     alt="CX800 Features Detail"
                     width={400}
                     height={300}
-                    className="w-full h-auto rounded-lg shadow-xl max-h-[350px] object-contain"
+                    className="mx-auto w-auto h-auto max-w-full max-h-[240px] sm:max-h-[320px] object-contain"
                   />
                 </motion.div>
               </div>
@@ -1956,7 +1938,7 @@ const BiochemistryPageContent = () => {
           {/* Intelligent Sampling Section - Image Right */}
           <section className="py-16 bg-white">
             <div className="container mx-auto px-6">
-              <div className="grid md:grid-cols-2 gap-12 items-center">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                 {/* Left - Content */}
                 <motion.div
                   initial={{ opacity: 0, x: -30 }}
@@ -2001,7 +1983,7 @@ const BiochemistryPageContent = () => {
           {/* Accurate Temperature Control Section - Image Left (Zigzag) */}
           <section className="py-16 bg-gradient-to-br from-gray-50 to-blue-50">
             <div className="container mx-auto px-6">
-              <div className="grid md:grid-cols-2 gap-12 items-center">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                 {/* Left - Image */}
                 <motion.div
                   initial={{ opacity: 0, x: -30 }}
@@ -2046,7 +2028,7 @@ const BiochemistryPageContent = () => {
           {/* Waterfall Flushing & Water Shortage Section - Image Right (Zigzag) */}
           <section className="py-16 bg-white">
             <div className="container mx-auto px-6">
-              <div className="grid md:grid-cols-2 gap-12 items-center">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                 {/* Left - Content */}
                 <motion.div
                   initial={{ opacity: 0, x: -30 }}
@@ -2105,7 +2087,7 @@ const BiochemistryPageContent = () => {
           {/* Advanced Operation System Section with GIF - Image Right */}
           <section className="py-16 bg-gradient-to-br from-gray-50 to-blue-50">
             <div className="container mx-auto px-6">
-              <div className="grid md:grid-cols-2 gap-12 items-center">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                 {/* Left - Content */}
                 <motion.div
                   initial={{ opacity: 0, x: -30 }}
@@ -2120,7 +2102,7 @@ const BiochemistryPageContent = () => {
                       </svg>
                     </div>
                     <div>
-                      <h4 className="text-2xl font-bold text-gray-900 mb-4">Biotra 800 in Action</h4>
+                      <h4 className="text-2xl font-bold text-gray-900 mb-4">CX800 in Action</h4>
                       <p className="text-gray-700 leading-relaxed">
                         Experience the precision and efficiency of the CX800 Fully Automated Chemistry Analyzer in real-time operation, delivering accurate results with unmatched reliability.
                       </p>
@@ -2159,11 +2141,11 @@ const BiochemistryPageContent = () => {
                 transition={{ duration: 0.6 }}
                 className="max-w-5xl mx-auto"
               >
-                <h3 className="text-4xl font-bold text-gray-900 mb-12 text-center">
-                  Biotra 800 Technical Specifications
+                <h3 className="text-2xl sm:text-4xl font-bold text-gray-900 mb-12 text-center">
+                  CX800 Technical Specifications
                 </h3>
                 
-                <div className="grid md:grid-cols-2 gap-8">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                   {/* Test Speed */}
                   <div className="bg-gradient-to-br from-blue-50 to-cyan-50 p-6 rounded-xl shadow-md">
                     <h4 className="text-xl font-bold text-blue-900 mb-3 flex items-center">
@@ -2336,7 +2318,7 @@ const BiochemistryPageContent = () => {
           {/* Hero Section with Image and Title */}
           <section className="bg-gradient-to-r from-blue-50 to-cyan-50 py-16">
             <div className="container mx-auto px-6">
-              <div className="grid md:grid-cols-2 gap-12 items-center">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                 {/* Left - Title and Description */}
                 <motion.div
                   initial={{ opacity: 0, x: -30 }}
@@ -2344,7 +2326,7 @@ const BiochemistryPageContent = () => {
                   transition={{ duration: 0.6 }}
                   className="space-y-6"
                 >
-                  <h2 className="text-5xl font-bold text-gray-900 mb-4">Biotra – SA 10</h2>
+                  <h2 className="text-5xl font-bold text-gray-900 mb-4">CX10</h2>
                   <h3 className="text-2xl text-gray-700 mb-6">Semi-Automated Biochemistry Analyzer</h3>
                   <div className="space-y-4">
                     <h4 className="text-2xl font-bold text-gray-900">Perfect Balance of Efficiency and Flexibility</h4>
@@ -2363,10 +2345,10 @@ const BiochemistryPageContent = () => {
                 >
                   <Image
                     src={cx10Images[0]}
-                    alt="Biotra CX10 Semi-Automated Biochemistry Analyzer"
+                    alt="CX10 Semi-Automated Biochemistry Analyzer"
                     width={400}
                     height={300}
-                    className="w-full h-auto rounded-lg shadow-lg max-h-[350px] object-contain"
+                    className="mx-auto w-auto h-auto max-w-full max-h-[240px] sm:max-h-[320px] object-contain"
                   />
                 </motion.div>
               </div>
@@ -2382,11 +2364,11 @@ const BiochemistryPageContent = () => {
                 transition={{ duration: 0.6 }}
                 className="text-center mb-12"
               >
-                <h3 className="text-4xl font-bold text-gray-900 mb-4">Key Features</h3>
+                <h3 className="text-2xl sm:text-4xl font-bold text-gray-900 mb-4">Key Features</h3>
                 <div className="w-24 h-1 bg-gradient-to-r from-blue-600 to-cyan-600 mx-auto"></div>
               </motion.div>
 
-              <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
                 {/* Perfect Balance */}
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
@@ -2498,7 +2480,7 @@ const BiochemistryPageContent = () => {
           {/* Multifunctional Incubators Section - Image Right */}
           <section className="py-16 bg-gradient-to-br from-gray-50 to-blue-50">
             <div className="container mx-auto px-6">
-              <div className="grid md:grid-cols-2 gap-12 items-center">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                 {/* Left - Content */}
                 <motion.div
                   initial={{ opacity: 0, x: -30 }}
@@ -2515,7 +2497,7 @@ const BiochemistryPageContent = () => {
                     <div>
                       <h4 className="text-2xl font-bold text-gray-900 mb-3">Multifunctional Incubators</h4>
                       <p className="text-gray-600 leading-relaxed">
-                        Biotra 10 is Approaching Multifunctional Incubators with Different Hole Shape for Coagulation Cuvettes, Reagents, and also For Biochemistry Cuvettes so It can support to Maintain Controlled Temperature Ensures Perfect Reagent and Sample Reaction for Perfect and Accurate Result.
+                        CX10 is Approaching Multifunctional Incubators with Different Hole Shape for Coagulation Cuvettes, Reagents, and also For Biochemistry Cuvettes so It can support to Maintain Controlled Temperature Ensures Perfect Reagent and Sample Reaction for Perfect and Accurate Result.
                       </p>
                     </div>
                   </div>
@@ -2533,7 +2515,7 @@ const BiochemistryPageContent = () => {
                     alt="CX10 front view"
                     width={400}
                     height={300}
-                    className="w-full h-auto rounded-lg shadow-xl max-h-[350px] object-contain"
+                    className="mx-auto w-auto h-auto max-w-full max-h-[240px] sm:max-h-[320px] object-contain"
                   />
                 </motion.div>
               </div>
@@ -2543,7 +2525,7 @@ const BiochemistryPageContent = () => {
           {/* Multiple Ports Section - Image Left (Zigzag) */}
           <section className="py-16 bg-white">
             <div className="container mx-auto px-6">
-              <div className="grid md:grid-cols-2 gap-12 items-center">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                 {/* Left - Image Placeholder */}
                 <motion.div
                   initial={{ opacity: 0, x: -30 }}
@@ -2600,7 +2582,7 @@ const BiochemistryPageContent = () => {
           {/* Powerful Core Section - Image Right (Zigzag) */}
           <section className="py-16 bg-gradient-to-br from-gray-50 to-blue-50">
             <div className="container mx-auto px-6">
-              <div className="grid md:grid-cols-2 gap-12 items-center">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                 {/* Left - Content */}
                 <motion.div
                   initial={{ opacity: 0, x: -30 }}
@@ -2653,7 +2635,7 @@ const BiochemistryPageContent = () => {
           {/* Intelligent Software Section */}
           <section className="py-16 bg-white">
             <div className="container mx-auto px-6">
-              <div className="grid md:grid-cols-2 gap-12 items-center">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                 {/* Left - Image Placeholder */}
                 <motion.div
                   initial={{ opacity: 0, x: -30 }}
@@ -2702,11 +2684,11 @@ const BiochemistryPageContent = () => {
                 transition={{ duration: 0.6 }}
                 className="max-w-5xl mx-auto"
               >
-                <h3 className="text-4xl font-bold text-gray-900 mb-12 text-center">
-                  Biotra – SA 10 Technical Specifications
+                <h3 className="text-2xl sm:text-4xl font-bold text-gray-900 mb-12 text-center">
+                  CX10 Technical Specifications
                 </h3>
                 
-                <div className="grid md:grid-cols-2 gap-8">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                   {/* Test Method */}
                   <div className="bg-white p-6 rounded-xl shadow-md">
                     <h4 className="text-xl font-bold text-blue-900 mb-3 flex items-center">
@@ -2874,13 +2856,13 @@ const BiochemistryPageContent = () => {
         </>
       )}
 
-      {/* BC-15 Content Section */}
-      {selectedModel === 'bc-15' && (
+      {/* CX-100 Content Section */}
+      {selectedModel === 'cx100' && (
         <>
           {/* Hero Section with Image and Title */}
           <section className="bg-gradient-to-r from-blue-50 to-cyan-50 py-16">
             <div className="container mx-auto px-6">
-              <div className="grid md:grid-cols-2 gap-12 items-center">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                 {/* Left - Title and Description */}
                 <motion.div
                   initial={{ opacity: 0, x: -30 }}
@@ -2888,7 +2870,7 @@ const BiochemistryPageContent = () => {
                   transition={{ duration: 0.6 }}
                   className="space-y-6"
                 >
-                  <h2 className="text-5xl font-bold text-gray-900 mb-4">BC-15</h2>
+                  <h2 className="text-5xl font-bold text-gray-900 mb-4">CX-100</h2>
                   <h3 className="text-2xl text-gray-700 mb-6">Fully Automated Chemistry Analyzer</h3>
                   <div className="space-y-4">
                     <h4 className="text-2xl font-bold text-gray-900">Innovative Design Leads the Future</h4>
@@ -2906,11 +2888,11 @@ const BiochemistryPageContent = () => {
                   className="relative"
                 >
                   <Image
-                    src={bc15Images[0]}
-                    alt="BC-15 Fully Automated Chemistry Analyzer"
+                    src={cx100Image}
+                    alt="CX-100 Fully Automated Chemistry Analyzer"
                     width={400}
                     height={300}
-                    className="w-full h-auto rounded-lg shadow-lg max-h-[350px] object-contain"
+                    className="mx-auto w-auto h-auto max-w-full max-h-[240px] sm:max-h-[320px] object-contain"
                   />
                 </motion.div>
               </div>
@@ -2920,7 +2902,7 @@ const BiochemistryPageContent = () => {
           {/* Features Section with Second Image */}
           <section className="py-16 bg-white">
             <div className="container mx-auto px-6">
-              <div className="grid md:grid-cols-2 gap-12 items-center">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                 {/* Left - Features */}
                 <motion.div
                   initial={{ opacity: 0, x: -30 }}
@@ -2995,11 +2977,11 @@ const BiochemistryPageContent = () => {
                   className="relative"
                 >
                   <Image
-                    src={bc15Images[1]}
-                    alt="BC-15 Features Detail"
+                    src={cx100Image}
+                    alt="CX-100 Features Detail"
                     width={400}
                     height={300}
-                    className="w-full h-auto rounded-lg shadow-xl max-h-[350px] object-contain"
+                    className="mx-auto w-auto h-auto max-w-full max-h-[240px] sm:max-h-[320px] object-contain"
                   />
                 </motion.div>
               </div>
@@ -3021,7 +3003,7 @@ const BiochemistryPageContent = () => {
           {/* Intelligent Sampling Section - Image Right */}
           <section className="py-16 bg-white">
             <div className="container mx-auto px-6">
-              <div className="grid md:grid-cols-2 gap-12 items-center">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                 {/* Left - Content */}
                 <motion.div
                   initial={{ opacity: 0, x: -30 }}
@@ -3066,7 +3048,7 @@ const BiochemistryPageContent = () => {
           {/* Sample/Reagent Tray Section - Image Left (Zigzag) */}
           <section className="py-16 bg-gradient-to-br from-gray-50 to-blue-50">
             <div className="container mx-auto px-6">
-              <div className="grid md:grid-cols-2 gap-12 items-center">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                 {/* Left - Image */}
                 <motion.div
                   initial={{ opacity: 0, x: -30 }}
@@ -3111,7 +3093,7 @@ const BiochemistryPageContent = () => {
           {/* Accurate Temperature Control & Waterfall Flushing Section - Image Right (Zigzag) */}
           <section className="py-16 bg-white">
             <div className="container mx-auto px-6">
-              <div className="grid md:grid-cols-2 gap-12 items-center">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                 {/* Left - Content */}
                 <motion.div
                   initial={{ opacity: 0, x: -30 }}
@@ -3167,54 +3149,6 @@ const BiochemistryPageContent = () => {
             </div>
           </section>
 
-          {/* Product Demo Section with GIF - Image Right */}
-          <section className="py-16 bg-gradient-to-br from-gray-50 to-blue-50">
-            <div className="container mx-auto px-6">
-              <div className="grid md:grid-cols-2 gap-12 items-center">
-                {/* Left - Content */}
-                <motion.div
-                  initial={{ opacity: 0, x: -30 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.6 }}
-                  className="space-y-6"
-                >
-                  <div className="flex items-start space-x-4">
-                    <div className="flex-shrink-0 w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center">
-                      <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                      </svg>
-                    </div>
-                    <div>
-                      <h4 className="text-2xl font-bold text-gray-900 mb-4">BC-15 in Action</h4>
-                      <p className="text-gray-700 leading-relaxed">
-                        Experience the precision and efficiency of the BC-15 Fully Automated Chemistry Analyzer in real-time operation.
-                      </p>
-                    </div>
-                  </div>
-                </motion.div>
-
-                {/* Right - Product Demo GIF */}
-                <motion.div
-                  initial={{ opacity: 0, x: 30 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.6 }}
-                  className="relative"
-                >
-                  <div className="rounded-xl overflow-hidden shadow-2xl bg-white p-2">
-                    <Image
-                      src="/images/bc15-image-06.gif"
-                      alt="BC-15 Product Demo"
-                      width={400}
-                      height={300}
-                      className="w-full h-auto rounded-lg max-h-[300px] object-contain"
-                      unoptimized
-                    />
-                  </div>
-                </motion.div>
-              </div>
-            </div>
-          </section>
-
           {/* Technical Specifications Section */}
           <section className="py-16 bg-white">
             <div className="container mx-auto px-6">
@@ -3224,11 +3158,11 @@ const BiochemistryPageContent = () => {
                 transition={{ duration: 0.6 }}
                 className="max-w-5xl mx-auto"
               >
-                <h3 className="text-4xl font-bold text-gray-900 mb-12 text-center">
-                  BC-15 Technical Specifications
+                <h3 className="text-2xl sm:text-4xl font-bold text-gray-900 mb-12 text-center">
+                  CX-100 Technical Specifications
                 </h3>
                 
-                <div className="grid md:grid-cols-2 gap-8">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                   {/* Throughput */}
                   <div className="bg-gradient-to-br from-blue-50 to-cyan-50 p-6 rounded-xl shadow-md">
                     <h4 className="text-xl font-bold text-blue-900 mb-3 flex items-center">
@@ -3252,7 +3186,7 @@ const BiochemistryPageContent = () => {
                   </div>
 
                   {/* Sample/Reagent Tray */}
-                  <div className="bg-gradient-to-br from-blue-50 to-cyan-50 p-6 rounded-xl shadow-md col-span-2">
+                  <div className="bg-gradient-to-br from-blue-50 to-cyan-50 p-6 rounded-xl shadow-md md:col-span-2">
                     <h4 className="text-xl font-bold text-blue-900 mb-3 flex items-center">
                       <svg className="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
@@ -3285,7 +3219,7 @@ const BiochemistryPageContent = () => {
                   </div>
 
                   {/* Operation System */}
-                  <div className="bg-gradient-to-br from-blue-50 to-cyan-50 p-6 rounded-xl shadow-md col-span-2">
+                  <div className="bg-gradient-to-br from-blue-50 to-cyan-50 p-6 rounded-xl shadow-md md:col-span-2">
                     <h4 className="text-xl font-bold text-blue-900 mb-3 flex items-center">
                       <svg className="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
@@ -3312,7 +3246,7 @@ const BiochemistryPageContent = () => {
                   FOR MORE INFORMATION
                 </h3>
                 <p className="text-xl text-blue-50 mb-8">
-                  Download the complete BC-15 product brochure with detailed specifications, features, and technical information.
+                  Download the complete CX-100 product brochure with detailed specifications, features, and technical information.
                 </p>
                 <button className="group bg-white text-blue-600 px-8 py-4 rounded-full font-bold text-lg shadow-xl hover:shadow-2xl hover:scale-105 transform transition-all duration-300 flex items-center justify-center mx-auto space-x-3">
                   <svg className="w-6 h-6 group-hover:animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -3335,7 +3269,7 @@ const BiochemistryPageContent = () => {
           {/* Hero Section with Image and Title */}
           <section className="bg-gradient-to-r from-[#F6F8FB] to-white py-16">
             <div className="container mx-auto px-6">
-              <div className="grid md:grid-cols-2 gap-12 items-center">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                 {/* Left - Title and Description */}
                 <motion.div
                   initial={{ opacity: 0, x: -30 }}
@@ -3365,7 +3299,7 @@ const BiochemistryPageContent = () => {
                     alt="AION Electrolyte Analyzer"
                     width={400}
                     height={300}
-                    className="w-full h-auto rounded-lg shadow-lg max-h-[350px] object-contain"
+                    className="mx-auto w-auto h-auto max-w-full max-h-[200px] sm:max-h-[260px] object-contain"
                   />
                 </motion.div>
               </div>
@@ -3375,7 +3309,7 @@ const BiochemistryPageContent = () => {
           {/* Key Features Section with Second Image */}
           <section className="py-16 bg-white">
             <div className="container mx-auto px-6">
-              <div className="grid md:grid-cols-2 gap-12 items-center">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                 {/* Left - Key Features */}
                 <motion.div
                   initial={{ opacity: 0, x: -30 }}
@@ -3474,7 +3408,7 @@ const BiochemistryPageContent = () => {
                     alt="AION with the front door open"
                     width={400}
                     height={300}
-                    className="w-full h-auto rounded-lg shadow-xl max-h-[400px] object-contain"
+                    className="mx-auto w-auto h-auto max-w-full max-h-[200px] sm:max-h-[260px] object-contain"
                   />
                 </motion.div>
               </div>
@@ -3484,7 +3418,7 @@ const BiochemistryPageContent = () => {
           {/* Additional Features Section - Image Left (Zigzag) */}
           <section className="py-16 bg-gradient-to-br from-[#F6F8FB] to-white">
             <div className="container mx-auto px-6">
-              <div className="grid md:grid-cols-2 gap-12 items-center">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                 {/* Left - Image */}
                 <motion.div
                   initial={{ opacity: 0, x: -30 }}
@@ -3497,7 +3431,7 @@ const BiochemistryPageContent = () => {
                     alt="AION Reagent System"
                     width={400}
                     height={300}
-                    className="w-full h-auto rounded-lg shadow-xl max-h-[350px] object-contain"
+                    className="mx-auto w-auto h-auto max-w-full max-h-[200px] sm:max-h-[260px] object-contain"
                   />
                 </motion.div>
 
@@ -3549,7 +3483,7 @@ const BiochemistryPageContent = () => {
                 transition={{ duration: 0.6 }}
                 className="max-w-5xl mx-auto"
               >
-                <h3 className="text-4xl font-bold text-gray-900 mb-12 text-center">
+                <h3 className="text-2xl sm:text-4xl font-bold text-gray-900 mb-12 text-center">
                   ⚙️ Technical Highlights
                 </h3>
                 
@@ -3604,7 +3538,7 @@ const BiochemistryPageContent = () => {
           {/* Why Choose AION Section - Image Right */}
           <section className="py-16 bg-gradient-to-br from-[#F6F8FB] to-white">
             <div className="container mx-auto px-6">
-              <div className="grid md:grid-cols-2 gap-12 items-center">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                 {/* Left - Content */}
                 <motion.div
                   initial={{ opacity: 0, x: -30 }}
@@ -3650,7 +3584,7 @@ const BiochemistryPageContent = () => {
                     alt="AION front view"
                     width={400}
                     height={300}
-                    className="w-full h-auto rounded-lg shadow-xl max-h-[400px] object-contain"
+                    className="mx-auto w-auto h-auto max-w-full max-h-[200px] sm:max-h-[260px] object-contain"
                   />
                 </motion.div>
               </div>
@@ -3666,11 +3600,11 @@ const BiochemistryPageContent = () => {
                 transition={{ duration: 0.6 }}
                 className="max-w-4xl mx-auto"
               >
-                <h3 className="text-4xl font-bold text-gray-900 mb-8 text-center">
+                <h3 className="text-2xl sm:text-4xl font-bold text-gray-900 mb-8 text-center">
                   📍 Ideal For
                 </h3>
                 
-                <div className="grid md:grid-cols-2 gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="bg-gradient-to-br from-[#F6F8FB] to-white p-6 rounded-xl shadow-md">
                     <div className="flex items-center space-x-3">
                       <svg className="w-8 h-8 text-[#1646AF]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -3707,7 +3641,7 @@ const BiochemistryPageContent = () => {
                     </div>
                   </div>
 
-                  <div className="bg-gradient-to-br from-[#F6F8FB] to-white p-6 rounded-xl shadow-md col-span-2">
+                  <div className="bg-gradient-to-br from-[#F6F8FB] to-white p-6 rounded-xl shadow-md md:col-span-2">
                     <div className="flex items-center space-x-3 justify-center">
                       <svg className="w-8 h-8 text-[#1646AF]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -3729,7 +3663,7 @@ const BiochemistryPageContent = () => {
                 transition={{ duration: 0.6 }}
                 className="max-w-4xl mx-auto"
               >
-                <h3 className="text-4xl font-bold text-white mb-8 text-center">
+                <h3 className="text-2xl sm:text-4xl font-bold text-white mb-8 text-center">
                   Technical Excellence
                 </h3>
                 <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-8 shadow-2xl">
@@ -3778,7 +3712,7 @@ const BiochemistryPageContent = () => {
       )}
 
       {/* Main Content Section - Show for other models */}
-      {selectedModel !== 'cx100' && selectedModel !== 'cx1200' && selectedModel !== 'cx300' && selectedModel !== 'cx400' && selectedModel !== 'cx600' && selectedModel !== 'cx800' && selectedModel !== 'cx10' && selectedModel !== 'bc-15' && selectedModel !== 'aion' && (
+      {selectedModel !== 'cx1200' && selectedModel !== 'cx300' && selectedModel !== 'cx400' && selectedModel !== 'cx600' && selectedModel !== 'cx800' && selectedModel !== 'cx10' && selectedModel !== 'cx100' && selectedModel !== 'aion' && (
       <section className="py-16">
         <div className="container mx-auto px-6">
           <div className="max-w-4xl mx-auto">
@@ -3789,7 +3723,7 @@ const BiochemistryPageContent = () => {
               transition={{ duration: 0.6 }}
               className="text-center mb-12"
             >
-              <h2 className="text-4xl font-bold text-gray-900 mb-4">
+              <h2 className="text-2xl sm:text-4xl font-bold text-gray-900 mb-4">
                 Clinical Diagnostics Automations
               </h2>
               <div className="w-24 h-1 bg-gradient-to-r from-blue-600 to-cyan-600 mx-auto mb-6"></div>
@@ -3818,7 +3752,7 @@ const BiochemistryPageContent = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.4 }}
-              className="grid md:grid-cols-2 gap-6 mb-12"
+              className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12"
             >
               {[
                 'High-throughput immunoassay systems with STAT capabilities',

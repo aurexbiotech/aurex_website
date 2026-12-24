@@ -23,31 +23,31 @@ export const HeroSection: React.FC = () => {
   const heroSlides = [
     {
       id: 'innovation',
-      branding: 'BIOTRA',
+      branding: 'CX300',
       eyebrow: 'Diagnostic Automation',
-      title: ['CX300'],
+      title: ['Biochemistry Analyzer'],
       titleColors: ['text-white'],
       description: 'Revolutionizing healthcare through cutting-edge biotechnology solutions that deliver precision, efficiency, and breakthrough results.',
       image: '/images/catalog/cx300.webp',
-      imageAlt: 'Biotra CX300 - Advanced Diagnostic System',
+      imageAlt: 'CX300 - Advanced Diagnostic System',
       link: '/products/biochemistry?model=cx300'
     },
     {
       id: 'precision',
-      branding: 'BIOTRA',
+      branding: 'CX-100',
       eyebrow: 'Diagnostic Automation',
-      title: ['BC-15'],
+      title: ['Biochemistry Analyzer'],
       titleColors: ['text-white'],
-      description: 'Delivering up to 150 tests per hour, the BC15 offers high-precision results and unmatched operational efficiency. Compact, intuitive, and highly reliable - it\'s the smart solution for modern clinical diagnostics.',
-      image: '/images/bc-15.png',
-      imageAlt: 'BC-15 - Precision Diagnostics',
-      link: '/products/biochemistry?model=bc-15'
+      description: 'The compact CX-100 processes up to 150 tests per hour for routine clinical chemistry.',
+      image: '/images/catalog/cx100.webp',
+      imageAlt: 'CX-100 - Precision Diagnostics',
+      link: '/products/biochemistry?model=cx100'
     },
     {
       id: 'future',
-      branding: 'BIOTRA',
+      branding: 'CX400',
       eyebrow: 'Diagnostic Automation',
-      title: ['CX400'],
+      title: ['Biochemistry Analyzer'],
       titleColors: ['text-white'],
       description: 'Leading the transformation of medical diagnostics with innovative technologies, industry-leading expertise, and unwavering commitment to quality.',
       image: '/images/catalog/cx400.webp',
@@ -85,8 +85,8 @@ export const HeroSection: React.FC = () => {
   };
 
   return (
-    <section className="relative h-full flex items-center justify-center overflow-hidden bg-[#F6F8FB]">
-      <div className="container max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 z-10 py-10 sm:py-14 lg:py-0">
+    <section className="relative min-h-full flex items-center justify-center pt-20 pb-28 bg-[#F6F8FB]">
+      <div className="container max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 z-10 py-3">
         {/* Animated Sub-Slide Content */}
         <AnimatePresence mode="wait">
           <motion.div
@@ -95,7 +95,7 @@ export const HeroSection: React.FC = () => {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -40 }}
             transition={{ duration: 0.4, ease: 'easeOut' }}
-            className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
+            className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-12 items-center"
           >
             {/* Left Content Column (~48% width) */}
             <div className="lg:col-span-6 text-center lg:text-left order-2 lg:order-1 space-y-4 sm:space-y-5">
@@ -111,7 +111,7 @@ export const HeroSection: React.FC = () => {
                 </span>
               </motion.div>
 
-              {/* BIOTRA Product Heading - Reduced font size with clamp */}
+              {/* AUREX Product Heading - Reduced font size with clamp */}
               <motion.div
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -141,7 +141,7 @@ export const HeroSection: React.FC = () => {
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: 0.25, ease: "easeOut" }}
-                className="text-sm sm:text-lg text-[#64748B] leading-relaxed max-w-xl mx-auto lg:mx-0 line-clamp-3 sm:line-clamp-none"
+                className="text-sm sm:text-lg text-[#64748B] leading-relaxed max-w-xl mx-auto lg:mx-0 "
               >
                 {heroSlides[currentView].description}
               </motion.p>
@@ -175,7 +175,7 @@ export const HeroSection: React.FC = () => {
                       muted
                       playsInline
                       poster="/images/smarlumi-fc-2100.png"
-                      className="w-full h-auto aspect-[16/10] object-cover rounded-2xl block"
+                      className="w-full h-auto aspect-[16/10] object-contain max-h-[40svh] rounded-2xl block"
                       aria-label="SmarLumi FC-2100 Video"
                     >
                       <source src="/videos/fc-2100-demo.mp4" type="video/mp4" />
@@ -187,7 +187,7 @@ export const HeroSection: React.FC = () => {
                     alt={heroSlides[currentView].imageAlt}
                     width={720}
                     height={540}
-                    className="object-contain max-h-[190px] sm:max-h-[340px] lg:max-h-[480px] w-auto h-auto transition-transform duration-300 hover:scale-102"
+                    className="object-contain max-h-[22svh] sm:max-h-[28svh] lg:max-h-[min(48svh,400px)] max-w-full w-auto h-auto transition-transform duration-300 hover:scale-102"
                     priority={currentView === 0}
                     loading={currentView === 0 ? 'eager' : 'lazy'}
                     quality={85}
@@ -201,7 +201,7 @@ export const HeroSection: React.FC = () => {
       </div>
 
       {/* Bottom Center - Slide Indicator and Navigation */}
-      <div className="absolute bottom-3 sm:bottom-6 lg:bottom-12 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center gap-1.5 sm:gap-2">
+      <div className="absolute bottom-3 sm:bottom-6 lg:bottom-5 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center gap-1.5 sm:gap-2">
         {/* Page Indicator */}
         <motion.div
           initial={{ opacity: 0, y: 10 }}

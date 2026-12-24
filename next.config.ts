@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [{ source: '/biotra', destination: '/home', permanent: true }]
+  },
   compress: true,
   poweredByHeader: false,
   images: {

@@ -18,7 +18,7 @@ const publicRoutes = [
   '/products/fc-2100',
   '/products/dermatology',
   '/products/pathology',
-  '/biotra',
+  '/home',
   '/solutions',
 ]
 

@@ -45,12 +45,12 @@ export default function SmarLumiIntroductionPage() {
     return () => clearTimeout(timer)
   }, [prefersReducedMotion])
 
-  // Navigate to existing BIOTRA / AUREX main website
+  // Navigate to existing AUREX main website
   const handleExploreAurex = useCallback(() => {
     if (isExiting) return
     setIsExiting(true)
     setTimeout(() => {
-      router.push('/biotra')
+      router.push('/home')
     }, prefersReducedMotion ? 0 : 300)
   }, [isExiting, router, prefersReducedMotion])
 
@@ -287,7 +287,7 @@ export default function SmarLumiIntroductionPage() {
         </div>
 
         {/* ============================================================
-            BOTTOM CENTER: HOME ICON BUTTON (Navigates to BIOTRA Homepage)
+            BOTTOM CENTER: HOME ICON BUTTON (Navigates to AUREX Homepage)
             ============================================================ */}
         <div className="w-full flex flex-col items-center justify-center pt-2 pb-1 relative z-30">
           <button

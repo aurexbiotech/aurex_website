@@ -495,7 +495,7 @@ export default function FC2100ProductPage() {
           <ol className="flex items-center gap-2.5 text-xs sm:text-sm list-none p-0 m-0">
             <li>
               <Link 
-                href="/biotra" 
+                href="/home"
                 aria-label="Home"
                 title="Home"
                 className="inline-flex items-center justify-center p-1.5 rounded-lg text-[#1646AF] hover:text-[#133C99] hover:bg-[#F6F8FB] transition-all cursor-pointer"

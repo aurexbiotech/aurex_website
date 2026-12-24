@@ -371,7 +371,7 @@ const HeroSwiper = memo(({ currentSlide, setCurrentSlide }: {
       icon: HeartPulse,
       description: 'Rapid point-of-care testing systems providing critical diagnostic information for immediate clinical decision-making',
       image: '/images/critical-care.jpg',
-      background: '/images/bc410-features.png',
+      background: '/images/catalog/cx400-open.webp',
       color: 'from-[#1646AF] to-[#133C99]',
       models: []
     },
@@ -412,7 +412,7 @@ const HeroSwiper = memo(({ currentSlide, setCurrentSlide }: {
   }
 
   return (
-    <section className="relative h-[70vh] overflow-hidden">
+    <section className="relative overflow-hidden bg-[#0B1528] pt-20 pb-24 lg:pt-24 lg:pb-28">
       {/* Dynamic Background with Blur */}
       <div className="absolute inset-0">
         <AnimatePresence mode="wait">
@@ -447,22 +447,22 @@ const HeroSwiper = memo(({ currentSlide, setCurrentSlide }: {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -100 }}
             transition={{ duration: 0.6, ease: "easeInOut" }}
-            className="w-full flex items-center px-12"
+            className="w-full flex flex-col-reverse lg:flex-row items-center gap-6 px-5 lg:px-12"
           >
             {/* Left Side - Content */}
-            <div className="w-1/2 pr-12">
+            <div className="w-full lg:w-1/2">
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.2 }}
               >
                 {/* Title */}
-                <h1 className="text-4xl font-bold text-white mb-4 leading-tight">
+                <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-4 leading-tight">
                   {currentCategory.name}
                 </h1>
 
                 {/* Description */}
-                <p className="text-lg text-gray-300 mb-6 leading-relaxed">
+                <p className="text-sm sm:text-base lg:text-lg text-gray-300 mb-6 leading-relaxed">
                   {currentCategory.description}
                 </p>
 
@@ -472,7 +472,7 @@ const HeroSwiper = memo(({ currentSlide, setCurrentSlide }: {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8, delay: 0.4 }}
-                    className="flex flex-wrap gap-3 mb-6"
+                    className="flex flex-wrap gap-2 mb-5 text-xs sm:text-base"
                   >
                     {currentCategory.models.map((model) => (
                       <button
@@ -483,7 +483,7 @@ const HeroSwiper = memo(({ currentSlide, setCurrentSlide }: {
                             router.push(targetModel.link)
                           }
                         }}
-                        className={`px-5 py-2.5 bg-gradient-to-r ${currentCategory.color} text-white rounded-xl font-semibold hover:scale-105 transition-transform shadow-lg cursor-pointer`}
+                        className={`px-3 sm:px-5 py-2.5 bg-gradient-to-r ${currentCategory.color} text-white rounded-xl font-semibold hover:scale-105 transition-transform shadow-lg cursor-pointer`}
                       >
                         <span className="text-white font-bold">{model.name}</span>
                       </button>
@@ -492,7 +492,7 @@ const HeroSwiper = memo(({ currentSlide, setCurrentSlide }: {
                 )}
 
                 {/* Action Buttons */}
-                <div className="flex space-x-3">
+                <div className="flex flex-wrap gap-2 text-sm sm:text-base">
                   <motion.button
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
@@ -518,7 +518,7 @@ const HeroSwiper = memo(({ currentSlide, setCurrentSlide }: {
             </div>
 
             {/* Right Side - Product Image */}
-            <div className="w-1/2 flex justify-center items-center">
+            <div className="w-full lg:w-1/2 flex justify-center items-center">
               <motion.div
                 initial={{ opacity: 0, scale: 0.8 }}
                 animate={{ opacity: 1, scale: 1 }}
@@ -530,13 +530,7 @@ const HeroSwiper = memo(({ currentSlide, setCurrentSlide }: {
                   alt={currentCategory.name}
                   width={currentCategory.id === 'clinical-diagnostics' || currentCategory.id === 'advanced-andrology' ? 500 : 700}
                   height={currentCategory.id === 'clinical-diagnostics' || currentCategory.id === 'advanced-andrology' ? 500 : 700}
-                  className={`${
-                    currentCategory.id === 'clinical-diagnostics' || currentCategory.id === 'advanced-andrology' 
-                      ? 'w-[500px]' 
-                      : 'w-[700px]'
-                  } h-auto drop-shadow-2xl transition-transform duration-300 hover:scale-105 ${
-                    currentCategory.id === 'clinical-diagnostics' ? 'max-h-[54vh] object-contain' : currentCategory.id === 'sample-tracking' ? 'blur-[2px]' : ''
-                  }`}
+                  className="w-auto h-auto max-w-full max-h-[180px] sm:max-h-[240px] lg:max-h-[min(40vh,340px)] object-contain drop-shadow-xl"
                   priority={currentSlide === 0}
                   loading={currentSlide === 0 ? 'eager' : 'lazy'}
                   quality={85}
@@ -553,7 +547,7 @@ const HeroSwiper = memo(({ currentSlide, setCurrentSlide }: {
       </div>
 
       {/* Navigation Buttons */}
-      <div className="absolute bottom-8 right-8 z-20 flex gap-4">
+      <div className="absolute bottom-7 right-4 z-20 flex gap-2">
         {/* Previous Button */}
         <motion.button
           whileHover={{ scale: 1.1 }}
@@ -582,7 +576,7 @@ const HeroSwiper = memo(({ currentSlide, setCurrentSlide }: {
       </div>
 
       {/* Slide Indicators */}
-      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20 flex gap-2">
+      <div className="absolute bottom-12 left-5 sm:left-1/2 sm:-translate-x-1/2 z-20 flex gap-2">
         {productCategories.map((_, index) => (
           <button
             key={index}
@@ -664,7 +658,7 @@ const SubNavigation = memo(({ activeSection, setActiveSection, setCurrentSlide }
   return (
     <section className="sticky top-[58px] sm:top-[68px] z-40 bg-gray-50/95 backdrop-blur-md border-b-2 border-gray-200 shadow-sm">
       <div className="container mx-auto px-2 sm:px-4 md:px-6 py-3 md:py-4">
-        <nav className="flex overflow-x-auto scrollbar-none justify-start sm:justify-center gap-1 sm:gap-2 px-1 whitespace-nowrap">
+        <nav className="flex overflow-x-auto scrollbar-none justify-start 2xl:justify-center gap-1 sm:gap-2 px-1 whitespace-nowrap">
           {productsSubNavigation.map((item, index) => (
             <motion.button
               key={item.id}
@@ -672,7 +666,7 @@ const SubNavigation = memo(({ activeSection, setActiveSection, setCurrentSlide }
               whileTap={{ scale: 0.98 }}
               onClick={() => setActiveSection(item.id)}
               onMouseEnter={() => handleMouseEnter(index)}
-              className={`relative px-2 sm:px-3 md:px-4 py-2 md:py-3 font-semibold text-xs sm:text-sm transition-all duration-300 rounded-t-lg overflow-hidden whitespace-nowrap ${
+              className={`relative shrink-0 px-2 sm:px-3 md:px-4 py-2 md:py-3 font-semibold text-xs sm:text-sm transition-all duration-300 rounded-t-lg overflow-hidden whitespace-nowrap ${
                 activeSection === item.id
                   ? 'text-[#1646AF] bg-white shadow-md'
                   : 'text-gray-600 hover:text-[#1646AF] hover:bg-white/50'
@@ -941,21 +935,21 @@ function ProductsPageContent() {
                       alt="Biochemistry Diagnostics"
                       width={800}
                       height={600}
-                      className="w-full h-auto object-cover"
+                      className="w-full h-auto max-h-[320px] p-5 object-contain"
                     />
                   </div>
                   
                   {/* Vertical Navigation next to image */}
                   <div className="hidden xl:grid grid-cols-2 gap-2 ml-4">
                     <motion.button
-                      onClick={() => router.push('/products/biochemistry?model=bc-15')}
+                      onClick={() => router.push('/products/biochemistry?model=cx100')}
                       whileHover={{ scale: 1.1, x: -5 }}
                       whileTap={{ scale: 0.95 }}
                       style={{ backgroundColor: '#D3D3D3' }}
                       className="w-12 h-12 rounded-xl shadow-lg flex items-center justify-center text-xs font-bold transition-all duration-300 text-gray-700 hover:bg-gradient-to-br hover:from-[#133C99] hover:to-[#1646AF] hover:text-white"
-                      title="BC-15"
+                      title="CX-100"
                     >
-                      <span className="text-[9px] text-center leading-tight">BC-15</span>
+                      <span className="text-[9px] text-center leading-tight">CX-100</span>
                     </motion.button>
 
                     <motion.button
@@ -1001,16 +995,7 @@ function ProductsPageContent() {
                     >
                       <span className="text-[9px] text-center leading-tight">CX800</span>
                     </motion.button>
-                    <motion.button
-                      onClick={() => router.push('/products/biochemistry?model=cx100')}
-                      whileHover={{ scale: 1.1, x: -5 }}
-                      whileTap={{ scale: 0.95 }}
-                      style={{ backgroundColor: '#D3D3D3' }}
-                      className="w-12 h-12 rounded-xl shadow-lg flex items-center justify-center text-xs font-bold transition-all duration-300 text-gray-700 hover:bg-gradient-to-br hover:from-[#133C99] hover:to-[#1646AF] hover:text-white"
-                      title="CX100"
-                    >
-                      <span className="text-[9px] text-center leading-tight">CX100</span>
-                    </motion.button>
+
                     <motion.button
                       onClick={() => router.push('/products/biochemistry?model=cx1200')}
                       whileHover={{ scale: 1.1, x: -5 }}
@@ -1115,7 +1100,7 @@ function ProductsPageContent() {
                       alt="Haematology Blood Cells"
                       width={800}
                       height={600}
-                      className="w-full h-auto object-cover"
+                      className="w-full h-auto max-h-[380px] object-contain"
                     />
                   </div>
 
@@ -1213,7 +1198,7 @@ function ProductsPageContent() {
                       alt="AION Electrolyte Analyzer"
                       width={800}
                       height={600}
-                      className="w-full h-auto object-contain max-h-[380px]"
+                      className="w-full h-auto object-contain max-h-[260px]"
                     />
                   </div>
 
@@ -1282,7 +1267,7 @@ function ProductsPageContent() {
                       alt="Immunology and Serology"
                       width={800}
                       height={600}
-                      className="w-full h-auto object-cover"
+                      className="w-full h-auto max-h-[380px] object-contain"
                     />
                   </div>
                 </motion.div>
@@ -1340,7 +1325,7 @@ function ProductsPageContent() {
                       alt="Microbiology Solutions"
                       width={800}
                       height={600}
-                      className="w-full h-auto object-cover"
+                      className="w-full h-auto max-h-[380px] object-contain"
                     />
                   </div>
                 </motion.div>
@@ -1395,7 +1380,7 @@ function ProductsPageContent() {
                       alt="Molecular Diagnostics"
                       width={800}
                       height={600}
-                      className="w-full h-auto object-cover"
+                      className="w-full h-auto max-h-[380px] object-contain"
                     />
                   </div>
                 </motion.div>
@@ -1450,7 +1435,7 @@ function ProductsPageContent() {
                       alt="Pathology Solutions"
                       width={800}
                       height={600}
-                      className="w-full h-auto object-cover"
+                      className="w-full h-auto max-h-[380px] object-contain"
                     />
                   </div>
                 </motion.div>
@@ -1505,7 +1490,7 @@ function ProductsPageContent() {
                       alt="Immunoassay Solutions"
                       width={800}
                       height={600}
-                      className="w-full h-auto object-cover"
+                      className="w-full h-auto max-h-[380px] object-contain"
                     />
                   </div>
                 </motion.div>
@@ -1570,7 +1555,7 @@ function ProductsPageContent() {
                         alt="Cytogenetics and Genetic Diagnostics"
                         width={800}
                         height={600}
-                        className="w-full h-auto object-cover"
+                        className="w-full h-auto max-h-[380px] object-contain"
                       />
                     </div>
                   </motion.div>
@@ -1609,7 +1594,7 @@ function ProductsPageContent() {
                         alt="Clinical Microbiome and Infective Disease Diagnostics"
                         width={800}
                         height={600}
-                        className="w-full h-auto object-cover"
+                        className="w-full h-auto max-h-[380px] object-contain"
                       />
                     </div>
                   </motion.div>
@@ -1694,7 +1679,7 @@ function ProductsPageContent() {
                         alt="Toxicology Diagnostics"
                         width={800}
                         height={600}
-                        className="w-full h-auto object-cover"
+                        className="w-full h-auto max-h-[380px] object-contain"
                       />
                     </div>
                   </motion.div>
@@ -1733,7 +1718,7 @@ function ProductsPageContent() {
                         alt="Transfusion Medicine"
                         width={800}
                         height={600}
-                        className="w-full h-auto object-cover"
+                        className="w-full h-auto max-h-[380px] object-contain"
                       />
                     </div>
                   </motion.div>

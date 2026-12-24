@@ -8,7 +8,7 @@ import {
   FooterSection 
 } from '@/components/Sections'
 
-export default function BiotraPage() {
+export default function HomePage() {
   const sections = [
     { id: 'hero', name: 'Hero', component: HeroSection },
     { id: 'company', name: 'Company', component: CompanyOverviewSection },
@@ -22,7 +22,7 @@ export default function BiotraPage() {
       {/* Fixed Vertical Side Bar - Professional Contact & Social Tools */}
       <FixedSideBar />
 
-      {/* FullPage Component with BIOTRA Diagnostic Series */}
+      {/* FullPage Component with AUREX Diagnostic Series */}
       <FullPage 
         sections={sections}
         transitionType="fade"

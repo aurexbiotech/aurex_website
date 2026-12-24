@@ -74,10 +74,10 @@ const HaematologyPageContent = () => {
   return (
     <div className="min-h-screen bg-white">
       {/* Hero Banner - Changes for each product */}
-      <section className="relative text-slate-900 py-20 bg-gradient-to-br from-[#F6F8FB] via-white to-[#F6F8FB] border-b border-[#BFBFBF]/40">
+      <section className="relative text-slate-900 pt-32 pb-10 lg:pb-14 bg-gradient-to-br from-[#F6F8FB] via-white to-[#F6F8FB] border-b border-[#BFBFBF]/40">
         {/* Back Arrow Button */}
-        <Link href="/products" className="absolute top-6 left-6 z-50 text-slate-600 hover:text-[#1646AF] transition-colors">
-          <ArrowLeft size={32} />
+        <Link href="/products" className="absolute top-[82px] lg:top-[90px] left-6 z-10 text-slate-600 hover:text-[#1646AF] transition-colors">
+          <ArrowLeft size={24} aria-label="Back to products" />
         </Link>
         
         <div className="container mx-auto px-6">
@@ -88,7 +88,7 @@ const HaematologyPageContent = () => {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
               transition={{ duration: 0.5 }}
-              className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center"
+              className="grid grid-cols-1 lg:grid-cols-2 gap-5 lg:gap-12 items-center"
             >
               {/* Left - Product Info */}
               <div>
@@ -99,7 +99,7 @@ const HaematologyPageContent = () => {
                 </p>
                 
                 {/* Feature Pills */}
-                <div className="flex flex-wrap gap-3 mb-8">
+                <div className="flex flex-wrap gap-3 lg:mb-8">
                   {currentBanner.features.map((feature, index) => (
                     <span key={index} className="px-4 py-2 bg-[#133C99] text-white rounded-full text-sm font-semibold">
                       {feature}
@@ -109,13 +109,13 @@ const HaematologyPageContent = () => {
               </div>
 
               {/* Right - Product Image */}
-              <div className="relative flex items-center justify-center h-[240px] sm:h-[380px] lg:h-[500px]">
+              <div className="relative flex items-center justify-center h-[200px] sm:h-[285px] lg:h-[350px]">
                 <Image
                   src={currentBanner.image}
                   alt={`${currentBanner.title} Analyzer`}
                   width={600}
                   height={600}
-                  className="w-auto h-auto object-contain max-h-[240px] sm:max-h-[380px] lg:max-h-[500px]"
+                  className="w-auto h-auto object-contain max-h-[200px] sm:max-h-[285px] lg:max-h-[350px]"
                   priority
                 />
               </div>
@@ -149,9 +149,9 @@ const HaematologyPageContent = () => {
               {selectedModel === 'hx3' && (
                 <div className="space-y-16">
                   {/* Overview Section */}
-                  <div className="grid md:grid-cols-2 gap-12 items-center">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                     <div>
-                      <h2 className="text-4xl font-bold text-[#0B1528] mb-6">HX3 Overview</h2>
+                      <h2 className="text-2xl sm:text-4xl font-bold text-[#0B1528] mb-6">HX3 Overview</h2>
                       <p className="text-lg text-gray-700 leading-relaxed mb-6">
                         Introducing HX3, a compact and intelligent 3-Part Hematology Analyzer engineered to deliver high-precision CBC testing for clinical laboratories, diagnostic centers, and hospitals. Designed with advanced microfluidic technology and intelligent algorithms, HX3 ensures fast, accurate, and cost-effective results — every time.
                       </p>
@@ -200,7 +200,7 @@ const HaematologyPageContent = () => {
                   {/* Technical Specifications - Card Based Layout */}
                   <div>
                     <h2 className="text-3xl font-bold text-[#0B1528] mb-8 text-center">HX3 Technical Specifications</h2>
-                    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                       {/* Throughput */}
                       <motion.div
                         whileHover={{ y: -5 }}
@@ -314,7 +314,7 @@ const HaematologyPageContent = () => {
                   {/* Clinical & Operational Advantages */}
                   <div>
                     <h2 className="text-3xl font-bold text-[#0B1528] mb-8 text-center">Clinical & Operational Advantages</h2>
-                    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                       <motion.div
                         whileHover={{ y: -5 }}
                         className="bg-gradient-to-br from-red-50 to-pink-50 p-6 rounded-xl shadow-lg"
@@ -383,9 +383,9 @@ const HaematologyPageContent = () => {
               {selectedModel === 'hx5' && (
                 <div className="space-y-16">
                   {/* Overview Section */}
-                  <div className="grid md:grid-cols-2 gap-12 items-center">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                     <div>
-                      <h2 className="text-4xl font-bold text-[#0B1528] mb-2">HX5</h2>
+                      <h2 className="text-2xl sm:text-4xl font-bold text-[#0B1528] mb-2">HX5</h2>
                       <h3 className="text-3xl font-bold text-[#0B1528] mb-6">5-Part Hematology Analyzer</h3>
                       <h3 className="text-2xl font-semibold text-gray-700 mb-4">Precision Redefined for Advanced Diagnostics</h3>
                       <p className="text-lg text-gray-700 leading-relaxed mb-6">
@@ -439,7 +439,7 @@ const HaematologyPageContent = () => {
                     <p className="text-lg text-gray-700 text-center mb-8 max-w-4xl mx-auto">
                       The HX is a fully automated, high-precision 5-part differential hematology analyzer, designed to meet the rigorous demands of modern clinical laboratories. It integrates flow cytometry with laser scattering, impedance analysis, and advanced algorithmic intelligence to deliver exceptionally accurate, reproducible, and detailed hematologic assessments.
                     </p>
-                    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                       <motion.div
                         whileHover={{ y: -5 }}
                         className="bg-gradient-to-br from-blue-50 to-cyan-50 p-6 rounded-xl shadow-md"
@@ -544,7 +544,7 @@ const HaematologyPageContent = () => {
                   {/* Clinical & Operational Benefits */}
                   <div>
                     <h2 className="text-3xl font-bold text-[#0B1528] mb-8 text-center">Clinical & Operational Benefits</h2>
-                    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                       <motion.div
                         whileHover={{ y: -5 }}
                         className="bg-gradient-to-br from-red-50 to-pink-50 p-6 rounded-xl shadow-lg"
@@ -613,9 +613,9 @@ const HaematologyPageContent = () => {
               {selectedModel === 'hx5i' && (
                 <div className="space-y-16">
                   {/* Overview Section */}
-                  <div className="grid md:grid-cols-2 gap-12 items-center">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                     <div>
-                      <h2 className="text-4xl font-bold text-[#0B1528] mb-2">HX5i</h2>
+                      <h2 className="text-2xl sm:text-4xl font-bold text-[#0B1528] mb-2">HX5i</h2>
                       <h3 className="text-3xl font-bold text-[#0B1528] mb-6">5-Part Hematology Analyzer</h3>
                       <h3 className="text-2xl font-semibold text-gray-700 mb-4">Precision Redefined for Advanced Diagnostics</h3>
                       <p className="text-lg text-gray-700 leading-relaxed mb-6">
@@ -669,7 +669,7 @@ const HaematologyPageContent = () => {
                     <p className="text-lg text-gray-700 text-center mb-8 max-w-4xl mx-auto">
                       The HX is a fully automated, high-precision 5-part differential hematology analyzer, designed to meet the rigorous demands of modern clinical laboratories. It integrates flow cytometry with laser scattering, impedance analysis, and advanced algorithmic intelligence to deliver exceptionally accurate, reproducible, and detailed hematologic assessments.
                     </p>
-                    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                       <motion.div
                         whileHover={{ y: -5 }}
                         className="bg-gradient-to-br from-blue-50 to-cyan-50 p-6 rounded-xl shadow-md"
@@ -774,7 +774,7 @@ const HaematologyPageContent = () => {
                   {/* Clinical & Operational Benefits */}
                   <div>
                     <h2 className="text-3xl font-bold text-[#0B1528] mb-8 text-center">Clinical & Operational Benefits</h2>
-                    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                       <motion.div
                         whileHover={{ y: -5 }}
                         className="bg-gradient-to-br from-red-50 to-pink-50 p-6 rounded-xl shadow-lg"
@@ -847,7 +847,7 @@ const HaematologyPageContent = () => {
       {/* CTA Section */}
       <section className="py-16 text-gray-900" style={{ backgroundColor: '#D3D3D3' }}>
         <div className="container mx-auto px-6 text-center">
-          <h2 className="text-4xl font-bold mb-6">Ready to Transform Your Haematology Lab?</h2>
+          <h2 className="text-2xl sm:text-4xl font-bold mb-6">Ready to Transform Your Haematology Lab?</h2>
           <p className="text-xl mb-8 max-w-3xl mx-auto">
             Experience the precision and reliability of our advanced haematology analyzers. Contact us today for a demonstration or consultation.
           </p>

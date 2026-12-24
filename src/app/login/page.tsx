@@ -161,7 +161,7 @@ export default function LoginPage() {
       <header className="w-full bg-white border-b border-gray-100 shadow-2xs py-4 px-4 sm:px-8">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <Link 
-            href="/biotra" 
+            href="/home"
             className="flex flex-col items-start group focus-visible:outline-none"
             aria-label="AUREX Home"
           >
@@ -174,7 +174,7 @@ export default function LoginPage() {
           </Link>
 
           <Link
-            href="/biotra"
+            href="/home"
             className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#64748B] hover:text-[#1646AF] transition-colors px-3 py-1.5 rounded-lg hover:bg-gray-50"
           >
             <ArrowLeft size={16} />
@@ -327,7 +327,7 @@ export default function LoginPage() {
                   <span>Sign Out / Switch Account</span>
                 </button>
                 <Link
-                  href="/biotra"
+                  href="/home"
                   className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#133C99] hover:bg-[#1646AF] text-white text-xs sm:text-sm font-semibold shadow-xs transition-colors"
                 >
                   <span>Return to Website</span>

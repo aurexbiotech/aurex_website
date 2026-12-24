@@ -47,7 +47,7 @@ export default function PathologyPage() {
         <div className="container mx-auto px-4 sm:px-6 py-3 sm:py-3.5 flex items-center justify-between">
           <div className="flex items-center gap-2.5 text-xs sm:text-sm">
             <Link 
-              href="/biotra" 
+              href="/home"
               aria-label="Home"
               title="Home"
               className="inline-flex items-center justify-center p-1.5 sm:p-2 rounded-lg text-[#1646AF] hover:text-[#133C99] hover:bg-[#F6F8FB] transition-all duration-200 cursor-pointer"
@@ -119,7 +119,7 @@ export default function PathologyPage() {
                   alt="Pathology and Histology Automation Systems"
                   width={800}
                   height={600}
-                  className="w-full h-auto object-cover max-h-[300px] sm:max-h-[380px] drop-shadow-2xl rounded-2xl"
+                  className="w-full h-auto object-contain max-h-[230px] sm:max-h-[320px] drop-shadow-2xl rounded-2xl"
                   priority
                 />
               </div>

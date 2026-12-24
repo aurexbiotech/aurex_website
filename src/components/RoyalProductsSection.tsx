@@ -24,7 +24,7 @@ const clinicalDiagnosticsModels = [
     name: 'Biochemistry', 
     fullName: 'Biochemistry Solutions',
     description: 'Fully automated clinical chemistry analyzers delivering rapid, accurate results with minimal human intervention for enhanced laboratory efficiency.',
-    image: '/images/bc120-plus.png',
+    image: '/images/catalog/cx400-open.webp',
     link: '/products/biochemistry'
   },
   { 
@@ -40,7 +40,7 @@ const clinicalDiagnosticsModels = [
     name: 'Electrolyte', 
     fullName: 'Electrolyte Analysis',
     description: 'Next-generation AION electrolyte analyzer utilizing advanced ISE technology for rapid, precise ion quantification.',
-    image: '/images/aion.webp',
+    image: '/images/catalog/aion-angle.webp',
     link: '/products/biochemistry?model=aion'
   },
   { 
@@ -71,7 +71,7 @@ const productSlides = [
     name: 'Clinical Diagnostics Automations',
     icon: Activity,
     description: 'Fully automated clinical diagnostic systems delivering rapid, accurate results with minimal human intervention for enhanced laboratory efficiency',
-    image: '/images/bc120-plus.png',
+    image: '/images/catalog/cx400-open.webp',
     background: '/images/diagnostic_lab.png',
     color: 'from-[#1646AF] to-[#133C99]',
     hasSubdivisions: true

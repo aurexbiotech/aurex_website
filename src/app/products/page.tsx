@@ -313,7 +313,7 @@ const HeroSwiper = memo(({ currentSlide, setCurrentSlide }: {
       name: 'Clinical Diagnostics Automations',
       icon: Activity,
       description: 'Fully automated clinical diagnostic systems delivering rapid, accurate results with minimal human intervention for enhanced laboratory efficiency',
-      image: '/images/bc120-plus.png',
+      image: '/images/catalog/cx400-open.webp',
       background: '/images/diagnostic_lab.png',
       color: 'from-[#1646AF] to-[#133C99]',
       models: [
@@ -535,7 +535,7 @@ const HeroSwiper = memo(({ currentSlide, setCurrentSlide }: {
                       ? 'w-[500px]' 
                       : 'w-[700px]'
                   } h-auto drop-shadow-2xl transition-transform duration-300 hover:scale-105 ${
-                    currentCategory.id === 'sample-tracking' ? 'blur-[2px]' : ''
+                    currentCategory.id === 'clinical-diagnostics' ? 'max-h-[54vh] object-contain' : currentCategory.id === 'sample-tracking' ? 'blur-[2px]' : ''
                   }`}
                   priority={currentSlide === 0}
                   loading={currentSlide === 0 ? 'eager' : 'lazy'}
@@ -937,7 +937,7 @@ function ProductsPageContent() {
                 >
                   <div className="relative rounded-2xl overflow-hidden shadow-2xl flex-1">
                     <Image
-                      src="/images/biochemistry-diagnostics.webp"
+                      src="/images/catalog/cx400.webp"
                       alt="Biochemistry Diagnostics"
                       width={800}
                       height={600}
@@ -1209,7 +1209,7 @@ function ProductsPageContent() {
                 >
                   <div className="relative rounded-2xl overflow-hidden shadow-2xl bg-white p-4 flex-1 flex items-center justify-center">
                     <Image
-                      src="/images/aion.webp"
+                      src="/images/catalog/aion-angle.webp"
                       alt="AION Electrolyte Analyzer"
                       width={800}
                       height={600}

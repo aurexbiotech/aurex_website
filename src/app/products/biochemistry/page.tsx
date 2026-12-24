@@ -28,28 +28,28 @@ const BiochemistryPageContent = () => {
   ]
   
   const cx300Images = [
-    '/images/cx300.webp',
-    '/images/cx3001.webp',
+    '/images/catalog/cx300.webp',
+    '/images/catalog/cx300-open.webp',
   ]
 
   const cx400Images = [
-    '/images/cx400.webp',
-    '/images/cx4001.webp',
+    '/images/catalog/cx400.webp',
+    '/images/catalog/cx400-open.webp',
   ]
 
   const cx600Images = [
-    '/images/cx600.webp',
-    '/images/cx6001.webp',
+    '/images/catalog/cx600.webp',
+    '/images/catalog/cx600-open.webp',
   ]
 
   const cx800Images = [
-    '/images/cx800.webp',
-    '/images/cx8001.webp',
+    '/images/catalog/cx800.webp',
+    '/images/catalog/cx800-open.webp',
   ]
 
   const cx10Images = [
-    '/images/cx10.webp',
-    '/images/cx101.webp',
+    '/images/catalog/cx10.webp',
+    '/images/catalog/cx10-front.webp',
   ]
 
   const bc15Images = [
@@ -62,10 +62,10 @@ const BiochemistryPageContent = () => {
   ]
 
   const aionImages = [
-    '/images/aion.webp',
-    '/images/aion1.webp',
-    '/images/aion2.webp',
-    '/images/aion3.webp',
+    '/images/catalog/aion-angle.webp',
+    '/images/catalog/aion-open.webp',
+    '/images/catalog/aion-reagents.webp',
+    '/images/catalog/aion-front.webp',
   ]
 
   // Banner content for each product
@@ -103,7 +103,7 @@ const BiochemistryPageContent = () => {
       subtitle: 'Biochemistry Analyzer',
       description: 'Contact AUREX for CX100 specifications, availability and demonstrations.',
       features: ['Clinical Chemistry'],
-      image: '/images/cx100.webp'
+      image: '/images/catalog/cx100.webp'
     },
     'cx1200': {
       title: 'CX1200',
@@ -138,7 +138,7 @@ const BiochemistryPageContent = () => {
       subtitle: 'Electrolyte Analyzer',
       description: 'Advanced electrolyte analyzer utilizing ISE technology for precise measurement of critical electrolytes in clinical samples.',
       features: ['ISE Technology', '8 Parameters', 'Fast Results'],
-      image: '/images/aion.webp',
+      image: '/images/catalog/aion-large.webp',
       imageSize: 'large'
     }
   }
@@ -2530,7 +2530,7 @@ const BiochemistryPageContent = () => {
                 >
                   <Image
                     src={cx10Images[1]}
-                    alt="Multifunctional Incubators"
+                    alt="CX10 front view"
                     width={400}
                     height={300}
                     className="w-full h-auto rounded-lg shadow-xl max-h-[350px] object-contain"
@@ -3471,7 +3471,7 @@ const BiochemistryPageContent = () => {
                 >
                   <Image
                     src={aionImages[1]}
-                    alt="AION Features Detail"
+                    alt="AION with the front door open"
                     width={400}
                     height={300}
                     className="w-full h-auto rounded-lg shadow-xl max-h-[400px] object-contain"
@@ -3647,7 +3647,7 @@ const BiochemistryPageContent = () => {
                 >
                   <Image
                     src={aionImages[3]}
-                    alt="AION in Laboratory Setting"
+                    alt="AION front view"
                     width={400}
                     height={300}
                     className="w-full h-auto rounded-lg shadow-xl max-h-[400px] object-contain"

@@ -28,7 +28,7 @@ export const HeroSection: React.FC = () => {
       title: ['CX300'],
       titleColors: ['text-white'],
       description: 'Revolutionizing healthcare through cutting-edge biotechnology solutions that deliver precision, efficiency, and breakthrough results.',
-      image: '/images/cx300.webp',
+      image: '/images/catalog/cx300.webp',
       imageAlt: 'Biotra CX300 - Advanced Diagnostic System',
       link: '/products/biochemistry?model=cx300'
     },
@@ -50,7 +50,7 @@ export const HeroSection: React.FC = () => {
       title: ['CX400'],
       titleColors: ['text-white'],
       description: 'Leading the transformation of medical diagnostics with innovative technologies, industry-leading expertise, and unwavering commitment to quality.',
-      image: '/images/cx400.webp',
+      image: '/images/catalog/cx400.webp',
       imageAlt: 'CX400 - Future Technology',
       link: '/products/biochemistry?model=cx400'
     },

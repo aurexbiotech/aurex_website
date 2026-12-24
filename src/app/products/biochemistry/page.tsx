@@ -6,11 +6,12 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowLeft, CheckCircle } from 'lucide-react'
 import { useSearchParams } from 'next/navigation'
+import BrochureLink from '@/components/BrochureLink'
 import Footer from '@/components/Footer'
 
 const BiochemistryPageContent = () => {
   const searchParams = useSearchParams()
-  const [selectedModel, setSelectedModel] = useState('cx300')
+  const [requestedModel, setSelectedModel] = useState('cx300')
 
   // Check for model parameter in URL and set selected model
   useEffect(() => {
@@ -102,13 +103,6 @@ const BiochemistryPageContent = () => {
       features: ['Ultra High Throughput', 'Dual ISE', 'Smart Automation'],
       image: cx800Images[0]
     },
-    'bc-20': {
-      title: 'BC-20',
-      subtitle: 'Point-of-Care Analyzer',
-      description: 'Compact and portable biochemistry analyzer designed for point-of-care testing with rapid results and ease of use.',
-      features: ['Portable', 'Rapid Results', 'User Friendly'],
-      image: '/images/diagnostic_lab.png'
-    },
     'cx10': {
       title: 'CX10',
       subtitle: 'Semi-Automated Analyzer',
@@ -125,6 +119,7 @@ const BiochemistryPageContent = () => {
     }
   }
 
+  const selectedModel = Object.hasOwn(bannerContent, requestedModel) ? requestedModel : 'cx300'
   const currentBanner = bannerContent[selectedModel as keyof typeof bannerContent] || bannerContent['cx300']
 
   return (
@@ -162,13 +157,14 @@ const BiochemistryPageContent = () => {
                     </span>
                   ))}
                 </div>
+                <BrochureLink model={selectedModel} />
               </div>
 
               {/* Right - Product Image */}
               <div className={`relative flex items-center justify-center ${selectedModel === 'aion' ? 'h-[165px] sm:h-[220px] lg:h-[265px]' : 'h-[200px] sm:h-[285px] lg:h-[350px]'}`}>
                 <Image
                   src={currentBanner.image}
-                  alt={selectedModel === 'bc-20' ? 'Clinical laboratory' : currentBanner.title}
+                  alt={currentBanner.title}
                   width={600}
                   height={600}
                   className="max-w-full max-h-full w-auto h-auto object-contain"
@@ -191,7 +187,6 @@ const BiochemistryPageContent = () => {
             <button onClick={() => setSelectedModel('cx800')} className={`hover:text-blue-200 transition-colors ${selectedModel === 'cx800' ? 'border-b-2 border-white' : ''}`}>CX800</button>
 
             <button onClick={() => setSelectedModel('cx1200')} className={`hover:text-blue-200 transition-colors ${selectedModel === 'cx1200' ? 'border-b-2 border-white' : ''}`}>CX1200</button>
-            <button onClick={() => setSelectedModel('bc-20')} className={`hover:text-blue-200 transition-colors ${selectedModel === 'bc-20' ? 'border-b-2 border-white' : ''}`}>BC-20</button>
             <button onClick={() => setSelectedModel('cx10')} className={`hover:text-blue-200 transition-colors ${selectedModel === 'cx10' ? 'border-b-2 border-white' : ''}`}>CX10</button>
             <button onClick={() => setSelectedModel('aion')} className={`hover:text-blue-200 transition-colors ${selectedModel === 'aion' ? 'border-b-2 border-white' : ''}`}>AION</button>
           </nav>
@@ -730,12 +725,7 @@ const BiochemistryPageContent = () => {
                 <p className="text-xl text-blue-50 mb-8">
                   Download the complete CX300 product brochure with detailed specifications, features, and technical information.
                 </p>
-                <button className="group bg-white text-blue-600 px-8 py-4 rounded-full font-bold text-lg shadow-xl hover:shadow-2xl hover:scale-105 transform transition-all duration-300 flex items-center justify-center mx-auto space-x-3">
-                  <svg className="w-6 h-6 group-hover:animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                  </svg>
-                  <span>Download Product Brochure</span>
-                </button>
+                <BrochureLink model={selectedModel} />
                 <p className="text-blue-100 mt-4 text-sm">
                   PDF Format • Comprehensive Specifications • Ready to Print
                 </p>
@@ -1249,12 +1239,7 @@ const BiochemistryPageContent = () => {
                 <p className="text-xl text-blue-50 mb-8">
                   Download the complete CX400 product brochure with detailed specifications, features, and technical information.
                 </p>
-                <button className="group bg-white text-blue-600 px-8 py-4 rounded-full font-bold text-lg shadow-xl hover:shadow-2xl hover:scale-105 transform transition-all duration-300 flex items-center justify-center mx-auto space-x-3">
-                  <svg className="w-6 h-6 group-hover:animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                  </svg>
-                  <span>Download Product Brochure</span>
-                </button>
+                <BrochureLink model={selectedModel} />
                 <p className="text-blue-100 mt-4 text-sm">
                   PDF Format • Comprehensive Specifications • Ready to Print
                 </p>
@@ -1773,12 +1758,7 @@ const BiochemistryPageContent = () => {
                 <p className="text-xl text-blue-50 mb-8">
                   Download the complete CX600 product brochure with detailed specifications, features, and technical information.
                 </p>
-                <button className="group bg-white text-blue-600 px-8 py-4 rounded-full font-bold text-lg shadow-xl hover:shadow-2xl hover:scale-105 transform transition-all duration-300 flex items-center justify-center mx-auto space-x-3">
-                  <svg className="w-6 h-6 group-hover:animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                  </svg>
-                  <span>Download Product Brochure</span>
-                </button>
+                <BrochureLink model={selectedModel} />
                 <p className="text-blue-100 mt-4 text-sm">
                   PDF Format • Comprehensive Specifications • Ready to Print
                 </p>
@@ -2297,12 +2277,7 @@ const BiochemistryPageContent = () => {
                 <p className="text-xl text-blue-50 mb-8">
                   Download the complete CX800 product brochure with detailed specifications, features, and technical information.
                 </p>
-                <button className="group bg-white text-blue-600 px-8 py-4 rounded-full font-bold text-lg shadow-xl hover:shadow-2xl hover:scale-105 transform transition-all duration-300 flex items-center justify-center mx-auto space-x-3">
-                  <svg className="w-6 h-6 group-hover:animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                  </svg>
-                  <span>Download Product Brochure</span>
-                </button>
+                <BrochureLink model={selectedModel} />
                 <p className="text-blue-100 mt-4 text-sm">
                   PDF Format • Comprehensive Specifications • Ready to Print
                 </p>
@@ -2841,12 +2816,7 @@ const BiochemistryPageContent = () => {
                 <p className="text-xl text-blue-50 mb-8">
                   Download the complete CX10 product brochure with detailed specifications, features, and technical information.
                 </p>
-                <button className="group bg-white text-blue-600 px-8 py-4 rounded-full font-bold text-lg shadow-xl hover:shadow-2xl hover:scale-105 transform transition-all duration-300 flex items-center justify-center mx-auto space-x-3">
-                  <svg className="w-6 h-6 group-hover:animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                  </svg>
-                  <span>Download Product Brochure</span>
-                </button>
+                <BrochureLink model={selectedModel} />
                 <p className="text-blue-100 mt-4 text-sm">
                   PDF Format • Comprehensive Specifications • Ready to Print
                 </p>
@@ -3233,33 +3203,7 @@ const BiochemistryPageContent = () => {
             </div>
           </section>
 
-          {/* Download Brochure Section */}
-          <section className="py-16 bg-gradient-to-br from-blue-600 to-cyan-600">
-            <div className="container mx-auto px-6">
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6 }}
-                className="max-w-3xl mx-auto text-center"
-              >
-                <h3 className="text-3xl font-bold text-white mb-4">
-                  FOR MORE INFORMATION
-                </h3>
-                <p className="text-xl text-blue-50 mb-8">
-                  Download the complete CX-100 product brochure with detailed specifications, features, and technical information.
-                </p>
-                <button className="group bg-white text-blue-600 px-8 py-4 rounded-full font-bold text-lg shadow-xl hover:shadow-2xl hover:scale-105 transform transition-all duration-300 flex items-center justify-center mx-auto space-x-3">
-                  <svg className="w-6 h-6 group-hover:animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                  </svg>
-                  <span>Download Product Brochure</span>
-                </button>
-                <p className="text-blue-100 mt-4 text-sm">
-                  PDF Format • Comprehensive Specifications • Ready to Print
-                </p>
-              </motion.div>
-            </div>
-          </section>
+
         </>
       )}
 
@@ -3696,12 +3640,7 @@ const BiochemistryPageContent = () => {
                 <p className="text-xl text-blue-100 mb-8">
                   Download the complete AION product brochure with detailed specifications, features, and technical information.
                 </p>
-                <button className="group bg-white text-[#1646AF] px-8 py-4 rounded-full font-bold text-lg shadow-xl hover:shadow-2xl hover:scale-105 transform transition-all duration-300 flex items-center justify-center mx-auto space-x-3">
-                  <svg className="w-6 h-6 group-hover:animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                  </svg>
-                  <span>Download Product Brochure</span>
-                </button>
+                <BrochureLink model={selectedModel} />
                 <p className="text-blue-200 mt-4 text-sm">
                   PDF Format • Comprehensive Specifications • Ready to Print
                 </p>
@@ -3709,73 +3648,6 @@ const BiochemistryPageContent = () => {
             </div>
           </section>
         </>
-      )}
-
-      {/* Main Content Section - Show for other models */}
-      {selectedModel !== 'cx1200' && selectedModel !== 'cx300' && selectedModel !== 'cx400' && selectedModel !== 'cx600' && selectedModel !== 'cx800' && selectedModel !== 'cx10' && selectedModel !== 'cx100' && selectedModel !== 'aion' && (
-      <section className="py-16">
-        <div className="container mx-auto px-6">
-          <div className="max-w-4xl mx-auto">
-            {/* Section Title */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="text-center mb-12"
-            >
-              <h2 className="text-2xl sm:text-4xl font-bold text-gray-900 mb-4">
-                Clinical Diagnostics Automations
-              </h2>
-              <div className="w-24 h-1 bg-gradient-to-r from-blue-600 to-cyan-600 mx-auto mb-6"></div>
-              <h3 className="text-2xl text-gray-700 font-semibold mb-4">
-                Advanced Automated Diagnostic Solutions
-              </h3>
-              <p className="text-lg text-gray-600">
-                Comprehensive clinical diagnostics automation systems that deliver precision, speed, and reliability for modern laboratory operations.
-              </p>
-            </motion.div>
-
-            {/* Description */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="mb-12"
-            >
-              <p className="text-lg text-gray-700 leading-relaxed text-center">
-                Our clinical diagnostics automation solutions transform laboratory workflows with cutting-edge technology that ensures accurate results, reduces manual intervention, and increases throughput. From sample preparation to result reporting, our systems deliver excellence at every step.
-              </p>
-            </motion.div>
-
-            {/* Benefits Grid */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.4 }}
-              className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12"
-            >
-              {[
-                'High-throughput immunoassay systems with STAT capabilities',
-                'Automated clinical chemistry analyzers with ISE modules',
-                'Integrated sample tracking and barcode management',
-                'Real-time quality control and result validation',
-                'Comprehensive test menus covering all clinical areas',
-                'Seamless LIS integration and data management'
-              ].map((benefit, index) => (
-                <div
-                  key={index}
-                  className="flex items-start space-x-4 bg-gradient-to-r from-gray-50 to-gray-100 p-6 rounded-lg"
-                >
-                  <div className="bg-gradient-to-r from-blue-600 to-cyan-600 text-white p-2 rounded-full flex-shrink-0">
-                    <CheckCircle size={20} />
-                  </div>
-                  <p className="text-gray-700 font-medium">{benefit}</p>
-                </div>
-              ))}
-            </motion.div>
-          </div>
-        </div>
-      </section>
       )}
 
       {/* Footer */}

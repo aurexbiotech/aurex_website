@@ -6,6 +6,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowLeft, CheckCircle, Zap, Layers, TestTube, Droplet, FlaskRound, Thermometer, Wind, Lightbulb } from 'lucide-react'
 import { useSearchParams } from 'next/navigation'
+import BrochureLink from '@/components/BrochureLink'
 import Footer from '@/components/Footer'
 import { HAEMATOLOGY_ENABLED } from '@/lib/productAvailability'
 
@@ -106,6 +107,7 @@ const HaematologyPageContent = () => {
                     </span>
                   ))}
                 </div>
+                <BrochureLink model={selectedModel} blue />
               </div>
 
               {/* Right - Product Image */}

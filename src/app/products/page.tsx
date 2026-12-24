@@ -1008,17 +1008,6 @@ function ProductsPageContent() {
                     </motion.button>
 
                     <motion.button
-                      onClick={() => router.push('/products/biochemistry?model=bc-20')}
-                      whileHover={{ scale: 1.1, x: -5 }}
-                      whileTap={{ scale: 0.95 }}
-                      style={{ backgroundColor: '#D3D3D3' }}
-                      className="w-12 h-12 rounded-xl shadow-lg flex items-center justify-center text-xs font-bold transition-all duration-300 text-gray-700 hover:bg-gradient-to-br hover:from-[#133C99] hover:to-[#1646AF] hover:text-white"
-                      title="BC-20"
-                    >
-                      <span className="text-[9px] text-center leading-tight">BC-20</span>
-                    </motion.button>
-
-                    <motion.button
                       onClick={() => router.push('/products/biochemistry?model=cx10')}
                       whileHover={{ scale: 1.1, x: -5 }}
                       whileTap={{ scale: 0.95 }}

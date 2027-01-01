@@ -885,7 +885,7 @@ export default function LoginPage() {
                           <label className="block text-xs font-bold text-[#111827]">
                             Security Token / Investor PIN
                           </label>
-                          <a href="#" onClick={(e) => { e.preventDefault(); alert('Please contact AUREX Investor Relations Desk (investor.relations@aurexbiotech.in / +91 8072 805 158) for security token verification.') }} className="text-xs font-medium text-[#0E2A6C] hover:underline">
+                          <a href="#" onClick={(e) => { e.preventDefault(); alert('Please contact AUREX Investor Relations Desk (investor.relations@aurexbiotech.in / +919894510087) for security token verification.') }} className="text-xs font-medium text-[#0E2A6C] hover:underline">
                             Request Key Access?
                           </a>
                         </div>

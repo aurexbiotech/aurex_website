@@ -107,7 +107,7 @@ const HaematologyPageContent = () => {
                     </span>
                   ))}
                 </div>
-                <BrochureLink model={selectedModel} blue />
+                <BrochureLink model={selectedModel} />
               </div>
 
               {/* Right - Product Image */}

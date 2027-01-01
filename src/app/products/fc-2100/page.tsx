@@ -58,7 +58,7 @@ const FC2100_FAQS = [
   },
   {
     question: 'Does AUREX Biotech provide on-site installation, calibration, and support in India?',
-    answer: 'Yes, AUREX Biotech provides nationwide on-site installation, clinical application training, preventive maintenance, and 24/7 technical hotline support (+91 8072 805 158 / sales@aurexbiotech.in).'
+    answer: 'Yes, AUREX Biotech provides nationwide on-site installation, clinical application training, preventive maintenance, and 24/7 technical hotline support (+919894510087 / sales@aurexbiotech.in).'
   }
 ]
 
@@ -594,11 +594,11 @@ export default function FC2100ProductPage() {
                 </Link>
 
                 <a
-                  href="/documents/smarlumi-fc-2100-brochure.pdf"
+                  href="/documents/smarlumi-fc-2100-brochure.pdf?v=complete"
                   target="_blank"
                   rel="noopener noreferrer"
                   download="SmarLumi-FC-2100-Brochure-AUREX.pdf"
-                  className="inline-flex items-center justify-center gap-1.5 px-4 sm:px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs sm:text-sm rounded-lg shadow-2xs hover:shadow-xs transition-all duration-300 text-center cursor-pointer"
+                  className="inline-flex items-center justify-center gap-1.5 px-4 sm:px-5 py-2.5 bg-white text-[#133C99] border border-[#1646AF]/30 hover:border-[#1646AF] hover:shadow-md font-semibold text-xs sm:text-sm rounded-lg shadow-2xs hover:shadow-xs transition-all duration-300 text-center cursor-pointer"
                 >
                   <FileDown size={15} />
                   <span>Download Brochure (PDF)</span>
@@ -1105,11 +1105,11 @@ export default function FC2100ProductPage() {
                 <span>Request Quotation</span>
               </Link>
               <a
-                href="/documents/smarlumi-fc-2100-brochure.pdf"
+                href="/documents/smarlumi-fc-2100-brochure.pdf?v=complete"
                 target="_blank"
                 rel="noopener noreferrer"
                 download="SmarLumi-FC-2100-Brochure-AUREX.pdf"
-                className="inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm sm:text-base rounded-xl shadow-md transition-all duration-300 cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-white text-[#133C99] border border-[#1646AF]/30 hover:border-[#1646AF] hover:shadow-md font-bold text-sm sm:text-base rounded-xl shadow-md transition-all duration-300 cursor-pointer"
               >
                 <FileDown size={17} />
                 <span>Download Brochure (PDF)</span>

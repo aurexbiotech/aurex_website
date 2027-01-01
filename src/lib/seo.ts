@@ -77,7 +77,7 @@ export const organizationSchema = {
       url: siteUrl,
       logo: `${siteUrl}/images/company-logo.png`,
       email: 'sales@aurexbiotech.in',
-      telephone: '+91 8072 805 158',
+      telephone: '+919894510087',
       description: 'AUREX Biotech is a premier diagnostic equipment supplier in India, providing precision laboratory analyzers, chemiluminescence immunoassay (CLIA) systems, biochemistry solutions, and healthcare IT automation.',
       address: {
         '@type': 'PostalAddress',
@@ -90,14 +90,14 @@ export const organizationSchema = {
       contactPoint: [
         {
           '@type': 'ContactPoint',
-          telephone: '+91 8072 805 158',
+          telephone: '+919894510087',
           contactType: 'sales',
           areaServed: 'IN',
           availableLanguage: ['en', 'ta', 'hi'],
         },
         {
           '@type': 'ContactPoint',
-          telephone: '+91 8072 805 158',
+          telephone: '+919894510087',
           contactType: 'customer support',
           areaServed: 'IN',
           availableLanguage: ['en', 'ta', 'hi'],
@@ -159,7 +159,7 @@ export const fc2100ProductSchema = {
     seller: {
       '@type': 'Organization',
       name: 'AUREX Biotech',
-      telephone: '+91 8072 805 158',
+      telephone: '+919894510087',
       email: 'sales@aurexbiotech.in'
     }
   },
@@ -329,7 +329,7 @@ export const fc2100FaqSchema = {
       name: 'Does AUREX Biotech provide on-site installation and support in India?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes, AUREX Biotech provides nationwide on-site installation, clinical application training, preventive maintenance, and 24/7 technical hotline support (+91 8072 805 158 / sales@aurexbiotech.in).'
+        text: 'Yes, AUREX Biotech provides nationwide on-site installation, clinical application training, preventive maintenance, and 24/7 technical hotline support (+919894510087 / sales@aurexbiotech.in).'
       }
     }
   ]

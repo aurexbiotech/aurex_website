@@ -1854,7 +1854,7 @@ export default function CapabilitiesPage() {
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="bg-gradient-to-r from-[#133C99] to-[#1646AF] text-white px-8 py-4 rounded-full font-semibold text-lg hover:from-[#0B1528] hover:to-[#133C99] transition-all duration-300 shadow-lg shadow-[#1646AF]/25"
+              className={activeSection === 'downloads' ? 'bg-white text-[#133C99] border border-[#1646AF]/30 hover:border-[#1646AF] hover:shadow-md px-8 py-4 rounded-full font-semibold text-lg shadow-lg transition-all' : 'bg-gradient-to-r from-[#133C99] to-[#1646AF] text-white px-8 py-4 rounded-full font-semibold text-lg hover:from-[#0B1528] hover:to-[#133C99] transition-all duration-300 shadow-lg shadow-[#1646AF]/25'}
             >
               {activeSection === 'turnkey-projects' ? 'Start Your Project' : 
                activeSection === 'downloads' ? 'Access Downloads' : 

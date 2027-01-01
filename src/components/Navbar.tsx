@@ -310,7 +310,7 @@ const Navbar: React.FC = () => {
                       <div className="flex flex-col space-y-2">
                         <div className="flex items-center space-x-2">
                           <Phone className="text-blue-300 shrink-0" size={16} />
-                          <span className="text-white/90 font-medium text-xs sm:text-sm">+91 8072 805 158</span>
+                          <span className="text-white/90 font-medium text-xs sm:text-sm">+919894510087</span>
                         </div>
                       </div>
                       <div className="flex items-center space-x-2">

@@ -215,11 +215,11 @@ const HeroBanner = () => {
               <ArrowRight className="w-4 h-4" />
             </Link>
             <a
-              href="tel:+918072805158"
+              href="tel:+919894510087"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/25 backdrop-blur-md transition-all"
             >
               <PhoneCall className="w-4 h-4 text-blue-300" />
-              <span>Call Us: +91 8072 805 158</span>
+              <span>Call Us: +919894510087</span>
             </a>
           </div>
         </motion.div>
@@ -503,11 +503,11 @@ export default function ITSolutionsPage() {
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <a
-                  href="tel:+918072805158"
+                  href="tel:+919894510087"
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm border border-white/20 transition-all"
                 >
                   <PhoneCall className="w-4 h-4 text-blue-300" />
-                  <span>Call +91 8072 805 158</span>
+                  <span>Call +919894510087</span>
                 </a>
               </div>
             </div>

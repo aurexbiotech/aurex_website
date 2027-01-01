@@ -619,6 +619,17 @@ export default function FC2100ProductPage() {
                   <HeartPulse size={14} />
                   <span>View 119 Tests</span>
                 </a>
+
+                <a
+                  href="https://youtu.be/0nB9_lTz3C0?si=lF5kbon6pJzgTu5R"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-white hover:bg-red-50 text-[#133C99] font-semibold text-xs sm:text-sm rounded-lg border border-gray-300 hover:border-red-500 transition-colors"
+                >
+                  <Play size={15} aria-hidden="true" className="fill-current text-red-600" />
+                  <span>Watch on YouTube</span>
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
               </div>
             </div>
 
